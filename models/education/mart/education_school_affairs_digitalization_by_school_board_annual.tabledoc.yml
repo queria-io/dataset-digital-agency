@@ -1,0 +1,81 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 校務のデジタル化（学校の設置者別・年度次）
+  en: Digitalization of school affairs (by school board, fiscal year)
+description:
+  ja: |-
+    欠席の連絡、お便りの配信、校内の資料の共有などをデジタル化した小中学校の割合です。1 行が 1 設置者・1 年度・1 項目・1 段階です。
+
+    - 学校の自己点検の結果で、回答した学校に占める割合です
+    - 羽島郡二町教育委員会は 2025 年度に 2 組の値があり、両方を残しています
+    - 「押印の原則廃止」は 2023 年度と 2024 年度の間で質問が変わっています
+  en: |-
+    Share of elementary and junior high schools that have digitalized tasks such as absence notices, newsletters and sharing of materials. One row is one school board, fiscal year, item and level.
+
+    - Results of self-assessment by schools, as a share of schools that answered
+    - Hashima-gun Nicho Board of Education (羽島郡二町教育委員会) has two sets of values in fiscal 2025, and both are kept
+    - The question for abolition of seals (押印の原則廃止) changed between fiscal 2023 and 2024
+topics:
+  - 学校
+  - 校務DX
+  - 教育委員会
+  - GIGAスクール
+sources:
+  - school-affairs-dx
+columns:
+  - name: fiscal_year
+    title:
+      ja: 年度
+      en: Fiscal year
+  - name: local_government_code
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6 桁。都道府県と学校組合は NULL
+      en: "6 digits. NULL for prefectures and school associations"
+    entity: city
+  - name: prefecture
+    title:
+      ja: 都道府県
+      en: Prefecture
+    dimension: categorical
+  - name: school_board
+    title:
+      ja: 学校の設置者
+      en: School board
+    description:
+      ja: 市区町村、都道府県、学校組合
+      en: "Municipality, prefecture or school association"
+  - name: category
+    title:
+      ja: 分類
+      en: Category
+    dimension: categorical
+  - name: item_name
+    title:
+      ja: 項目
+      en: Item name
+    dimension: categorical
+  - name: digitalization_level
+    title:
+      ja: デジタル化の段階
+      en: Digitalization level
+    description:
+      ja: "「半分以上がデジタル化」は「完全にデジタル化」を含む"
+      en: "More than half (半分以上がデジタル化) includes fully digitalized (完全にデジタル化)"
+    dimension: categorical
+  - name: ratio
+    title:
+      ja: 学校の割合
+      en: Share of schools
+    description:
+      ja: 1 を 100% とする小数
+      en: "Decimal where 1 means 100%"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"

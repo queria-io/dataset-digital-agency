@@ -5,23 +5,23 @@ title:
   en: Digital Agency (policy dashboards)
 description:
   ja: |-
-    デジタル庁がサイトで公開する、政策ダッシュボードと調査のデータです。水道、行政手続、保育、医療、介護の分野を収録しています。
+    デジタル庁がサイトで公開する、政策ダッシュボードと調査のデータです。水道、医療、学校、マイナンバーカードなどを収録しています。
 
     - water_supply: 水道事業者ごとの経営指標と決算
     - administrative_procedures: 国の法令に基づく行政手続の一覧
     - childcare: 市区町村ごとの保育所の定員や待機児童
     - healthcare: 電子処方箋などの普及
 
-    出典：水道事業等の経営状況に関するダッシュボード、行政手続等の棚卸調査結果等、保育提供体制・医療DX・介護現場の生産性向上などに関するダッシュボード（デジタル庁、https://www.digital.go.jp/resources）を加工して作成
+    出典：政策データダッシュボード、Japan Dashboard、行政手続等の棚卸調査結果等ほか（デジタル庁、https://www.digital.go.jp/resources）を加工して作成
   en: |-
-    Data of the policy dashboards and surveys that the Digital Agency publishes on its website, covering water supply, national administrative procedures, childcare, healthcare and nursing care.
+    Data of the policy dashboards and surveys that the Digital Agency publishes on its website, covering water supply, healthcare, schools, digital transformation of local governments, My Number Cards and other fields.
 
     - water_supply: Management indicators and accounts by water utility
     - administrative_procedures: Administrative procedures under national laws
     - childcare: Applicants, capacity and waitlists of childcare facilities by municipality
     - healthcare: Spread of electronic prescriptions and others
 
-    Source: Created by processing the dashboards on water supply, childcare, healthcare, nursing care and local finance, and the survey of administrative procedures (Digital Agency, https://www.digital.go.jp/resources)
+    Source: Created by processing the policy dashboards, Japan Dashboard, the survey of administrative procedures and others (Digital Agency, https://www.digital.go.jp/resources)
 topics:
   - デジタル庁
   - ダッシュボード
@@ -30,6 +30,8 @@ topics:
   - 待機児童
   - 医療DX
   - 介護
+  - マイナンバーカード
+  - 自治体DX
 language: ja
 licenses:
   - JP-PDL-1.0
@@ -64,6 +66,42 @@ sources:
   - id: nursing-care-productivity
     title: 介護現場の生産性向上に関するダッシュボード
     url: https://www.digital.go.jp/resources/govdashboard/nursing-care-productivity
+  - id: school-affairs-dx
+    title: 校務DXの取組に関するダッシュボード
+    url: https://www.digital.go.jp/resources/govdashboard/school-affairs-dx
+  - id: high-school-entrance
+    title: 高等学校入学者選抜事務手続のデジタル化に関するダッシュボード
+    url: https://www.digital.go.jp/resources/govdashboard/high-school-entrance-examinations-digitalization
+  - id: front-yard-reform
+    title: 自治体フロントヤード改革の取組状況に関するダッシュボード
+    url: https://www.digital.go.jp/resources/govdashboard/front-yard-reform
+  - id: local-government-dx
+    title: 自治体DXの取組に関するダッシュボード
+    url: https://www.digital.go.jp/resources/govdashboard/local-government-dx
+  - id: joint-procurement
+    title: 都道府県を中心とした地方自治体システムの共同調達に関するダッシュボード
+    url: https://www.digital.go.jp/resources/govdashboard/prefecture_local_government_system_joint_prefecture
+  - id: open-data-sites
+    title: オープンデータ取組済自治体資料
+    url: https://www.digital.go.jp/resources/data_local_governments
+  - id: child-family-support
+    title: 市町村こども家庭相談に関する支援体制のダッシュボード
+    url: https://www.digital.go.jp/resources/govdashboard/municipal-child-family-support
+  - id: analog-regulations
+    title: アナログ規制の見直し状況に関するダッシュボード ※更新終了
+    url: https://www.digital.go.jp/resources/govdashboard/administrative_research
+  - id: my-number-card
+    title: マイナンバーカードの普及と利活用に関するダッシュボード
+    url: https://www.digital.go.jp/resources/govdashboard/mynumber_card_penetration_usage
+  - id: public-money-accounts
+    title: 公金受取口座の登録状況に関するダッシュボード
+    url: https://www.digital.go.jp/resources/govdashboard/account_registration_status
+  - id: gbiz-id
+    title: GビズIDの利用状況に関するダッシュボード
+    url: https://www.digital.go.jp/resources/govdashboard/gbiz-id
+  - id: prefectural-finance
+    title: 地方財政（都道府県ごと）に関するダッシュボード
+    url: https://www.digital.go.jp/resources/japandashboard/prefectural-finance
 contributors:
   - id: digital-agency
     title: デジタル庁
@@ -94,3 +132,27 @@ schemas:
     title:
       ja: 介護
       en: Nursing care
+  - name: education
+    title:
+      ja: 学校
+      en: Education
+  - name: local_government
+    title:
+      ja: 自治体
+      en: Local government
+  - name: child_welfare
+    title:
+      ja: 児童福祉
+      en: Child welfare
+  - name: analog_regulations
+    title:
+      ja: アナログ規制
+      en: Analog regulations
+  - name: digital_identity
+    title:
+      ja: マイナンバーカードと GビズID
+      en: My Number Card and GBizID
+  - name: local_finance
+    title:
+      ja: 地方財政
+      en: Local finance

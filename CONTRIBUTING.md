@@ -11,4 +11,4 @@ scripts/build.sh   # fdl checkout → python main.py → fdl commit
 
 ファイルを足すときは `SOURCES` に掲載ページ、ファイル名、見出しの行を書きます。Excel と CSV の両方があるときは Excel を選びます。CSV は値が丸められていて、㎥ などの文字が読めないものがあります。
 
-月ごとの数字のファイル（`MONTHLY`）には直近の 12 か月分か最新の月だけが載っています。`shared/ingest.py` で月ごとに `_source` の表に入れ、載らなくなった月の行も残します。PR のビルド確認では最新の月だけを入れます。
+月ごとの数字と財政の分析コメントのファイル（`ACCUMULATED`）には直近の分だけが載っています。`shared/ingest.py` で月などの単位ごとに `_source` の表に入れ、載らなくなった分の行も残します。PR のビルド確認では 1 単位だけを入れます。

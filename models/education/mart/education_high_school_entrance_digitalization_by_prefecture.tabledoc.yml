@@ -1,0 +1,42 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 高校入試の手続のデジタル化（都道府県別）
+  en: Digitalization of high school entrance procedures (by prefecture)
+description:
+  ja: |-
+    ウェブ出願、受験料のキャッシュレス決済、自動採点などを公立高校の入試で実施しているかです。1 行が 1 都道府県・1 取組です。
+
+    - 公表されている最新の調査だけを持ちます
+  en: |-
+    Whether each prefecture uses online applications, cashless payment of exam fees, automated scoring and others in public high school entrance exams. One row is one prefecture and initiative.
+
+    - Only the latest published survey is held
+topics:
+  - 高校入試
+  - ウェブ出願
+  - 教育委員会
+  - デジタル化
+sources:
+  - high-school-entrance
+columns:
+  - name: prefecture
+    title:
+      ja: 都道府県
+      en: Prefecture
+    dimension: categorical
+  - name: initiative
+    title:
+      ja: 取組
+      en: Initiative
+    dimension: categorical
+  - name: is_implemented
+    title:
+      ja: 実施しているか
+      en: Implemented
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"

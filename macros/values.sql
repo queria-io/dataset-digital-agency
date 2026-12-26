@@ -27,3 +27,13 @@ nullif(regexp_replace({{ column }}, '(^|; )\d+(-\d+)?[: ]', '\1', 'g'), '')
 {% macro city_name(column) -%}
 replace({{ column }}, '梼原町', '檮原町')
 {%- endmacro %}
+
+{# 「72%」を 0.72 にする #}
+{% macro percent(column) -%}
+cast(nullif(rtrim({{ column }}, '%'), '') as double) / 100
+{%- endmacro %}
+
+{# 「-」「×」など、値が無いことを表す記号を NULL にする #}
+{% macro without_dash(column) -%}
+case when trim({{ column }}) in ('', '-', '－', '―', 'ー', '×') then null else {{ column }} end
+{%- endmacro %}

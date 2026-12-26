@@ -44,6 +44,11 @@ def test_records_join_two_heading_rows():
     assert list(da.records(rows, da.Source("", "", header_rows=2))) == [{"年月": "2026-11-01", "病院_導入率": "0.5", "病院_導入施設数": "2"}]
 
 
-def test_by_month():
+def test_grouped():
     rows = [{"時点": month, "値": value} for month, value in (("2026-11-01", "1"), ("2026-10-01", "2"), ("2026-11-01", "3"))]
-    assert {month: [row["値"] for row in group] for month, group in da.by_month(rows).items()} == {"2026-10-01": ["2"], "2026-11-01": ["1", "3"]}
+    assert {unit: [row["値"] for row in group] for unit, group in da.grouped(rows, ("時点",)).items()} == {"2026-10-01": ["2"], "2026-11-01": ["1", "3"]}
+
+
+def test_transposed_keeps_the_order_of_same_names():
+    rows = [["", "", "池田町", "池田町"], ["体制", "CIOの任命", "実施", "未実施"]]
+    assert [(row["番号"], row["団体名"], row["値"]) for row in da.records(rows, da.Source("", "", transposed=True))] == [("1", "池田町", "実施"), ("2", "池田町", "未実施")]

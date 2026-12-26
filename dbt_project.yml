@@ -28,6 +28,36 @@ models:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
+    education:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    local_government:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    child_welfare:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    analog_regulations:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    digital_identity:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    local_finance:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
     healthcare:
       raw:
         +materialized: ephemeral
