@@ -73,6 +73,8 @@ models:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
+      intermediate:
+        +materialized: ephemeral
     water_supply:
       raw:
         +materialized: ephemeral
