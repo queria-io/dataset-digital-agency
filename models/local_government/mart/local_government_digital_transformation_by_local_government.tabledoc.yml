@@ -7,11 +7,13 @@ description:
     CIO の任命、AI・RPA・テレワークの導入、よく使う手続のオンライン化などの状況です。1 行が 1 自治体・1 項目です。
 
     - 項目によって値の種類が違います。実施の有無は is_implemented、割合は ratio、手続の数は procedures にあります
+    - 金沢市など石川県の 8 市町は、推進体制の 6 項目に値がありません（is_implemented が NULL）。草津町と天川村は、よく使う 32 手続の割合がありません
     - 配布元が 2024 年 7 月に公表したファイルです
   en: |-
     Status of items such as the appointment of a CIO, adoption of AI, RPA and telework, and online availability of common procedures. One row is one local government and item.
 
     - The kind of value differs by item: implementation is in is_implemented, shares in ratio, and numbers of procedures in procedures
+    - Eight municipalities in Ishikawa, including Kanazawa (金沢市), have no value for the six items on promotion structure (is_implemented is NULL). Kusatsu (草津町) and Tenkawa (天川村) have no share for the 32 common procedures
     - The publisher released the file in July 2024
 topics:
   - 自治体DX
@@ -62,8 +64,8 @@ columns:
       ja: 実施しているか
       en: Implemented
     description:
-      ja: 割合か手続の数の項目では NULL
-      en: "NULL for items with a share or number"
+      ja: 割合か手続の数の項目と、値が無い自治体では NULL
+      en: "NULL for items with a share or number, and for local governments without a value"
   - name: ratio
     title:
       ja: 割合

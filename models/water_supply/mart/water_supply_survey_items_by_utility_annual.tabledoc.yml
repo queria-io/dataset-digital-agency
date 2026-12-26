@@ -7,13 +7,13 @@ description:
     水道事業の決算と施設の調査の値です。損益計算書、貸借対照表、費用の内訳、管路の長さ、耐震化した施設の能力などを収録し、1 行が 1 事業者・1 事業種別・1 年度・1 項目です。
 
     - business_type_code が 006 の行は 001 の内数です。足すと二重に数えます
-    - 金額の単位は千円です。単位は unit にあります
+    - 金額の単位は千円です。単位は unit にあります。「5.業務」の年間総配水量と年間総有収水量だけは、元の値が、書かれた単位（千m³）の 100 倍の数です。100 で割って使ってください
     - 耐震化の項目（survey_table_number が NULL の行）は 2023 年度からです
   en: |-
     Values from surveys of the accounts and facilities of water utilities, including income statements, balance sheets, expense breakdowns, pipeline lengths and the capacity of seismic facilities. One row is one utility, business type, fiscal year and item.
 
     - Rows with business_type_code 006 are part of 001. Adding both counts them twice
-    - Amounts are in thousands of yen. The unit is in the unit column
+    - Amounts are in thousands of yen. The unit is in the unit column. For annual water supplied (年間総配水量) and annual water billed (年間総有収水量) in 5.業務, the source values are 100 times the unit written in the file (千m³, thousand m³). Divide them by 100
     - Seismic items (rows where survey_table_number is NULL) start in fiscal 2023
 topics:
   - 水道
@@ -89,10 +89,16 @@ columns:
     title:
       ja: 値
       en: Value
+    description:
+      ja: 元のファイルの値のまま。「18.広報活動費」には費用の合計を超える値が 3 行ある
+      en: "Kept as in the source file. Three values of publicity expenses (18.広報活動費) exceed total expenses"
   - name: unit
     title:
       ja: 単位
       en: Unit
+    description:
+      ja: 元のファイルに書かれた単位。「3.水量」の有収水量は m³ と書かれているが、1 日の平均
+      en: "The unit written in the source file. Billed volume by use (3.水量) says m³, but the values are daily averages"
     dimension: categorical
   - name: source_url
     title:

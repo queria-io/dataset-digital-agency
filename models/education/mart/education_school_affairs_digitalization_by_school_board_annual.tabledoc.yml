@@ -4,13 +4,13 @@ title:
   en: Digitalization of school affairs (by school board, fiscal year)
 description:
   ja: |-
-    欠席の連絡、お便りの配信、校内の資料の共有などをデジタル化した小中学校の割合です。1 行が 1 設置者・1 年度・1 項目・1 段階です。
+    欠席の連絡、お便りの配信、校内の資料の共有などをデジタル化した小中学校の割合です。1 行が 1 設置者・1 年度・1 分類・1 項目・1 段階です。
 
     - 学校の自己点検の結果で、回答した学校に占める割合です
     - 羽島郡二町教育委員会は 2025 年度に 2 組の値があり、両方を残しています
     - 「押印の原則廃止」は 2023 年度と 2024 年度の間で質問が変わっています
   en: |-
-    Share of elementary and junior high schools that have digitalized tasks such as absence notices, newsletters and sharing of materials. One row is one school board, fiscal year, item and level.
+    Share of elementary and junior high schools that have digitalized tasks such as absence notices, newsletters and sharing of materials. One row is one school board, fiscal year, category, item and level.
 
     - Results of self-assessment by schools, as a share of schools that answered
     - Hashima-gun Nicho Board of Education (羽島郡二町教育委員会) has two sets of values in fiscal 2025, and both are kept
@@ -56,6 +56,9 @@ columns:
     title:
       ja: 項目
       en: Item name
+    description:
+      ja: 「調査・アンケートの実施」は、保護者・児童生徒・学校内の 3 つの分類にある。category で 1 つに絞る
+      en: "Surveys and questionnaires (調査・アンケートの実施) are in three categories: with parents, with students and within schools. Filter by category to use one of them"
     dimension: categorical
   - name: digitalization_level
     title:
