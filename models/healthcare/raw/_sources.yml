@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: source
+    database: digital_agency
+    schema: _source
+    tables:
+      - name: healthcare_indicators
+      - name: prescription_adoption_by_prefecture
+      - name: prescription_adoption_by_city
+      - name: dispensing_results
+      - name: medical_subsidy_verifications

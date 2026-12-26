@@ -5,27 +5,31 @@ title:
   en: Digital Agency (policy dashboards)
 description:
   ja: |-
-    デジタル庁がサイトで公開する、政策ダッシュボードと調査のデータです。水道の経営、国の行政手続、保育所の待機児童を収録しています。
+    デジタル庁がサイトで公開する、政策ダッシュボードと調査のデータです。水道、行政手続、保育、医療、介護の分野を収録しています。
 
-    - water_supply: 水道事業者ごとの経営指標と決算（2014 年度から）
+    - water_supply: 水道事業者ごとの経営指標と決算
     - administrative_procedures: 国の法令に基づく行政手続の一覧
-    - childcare: 市区町村ごとの保育所等の申込・定員・待機児童（2015 年度から）
+    - childcare: 市区町村ごとの保育所の定員や待機児童
+    - healthcare: 電子処方箋などの普及
 
-    出典：水道事業等の経営状況に関するダッシュボード、行政手続等の棚卸調査結果等、保育提供体制に関するダッシュボード、地方財政（市町村ごと）に関するダッシュボード（デジタル庁、https://www.digital.go.jp/resources）を加工して作成
+    出典：水道事業等の経営状況に関するダッシュボード、行政手続等の棚卸調査結果等、保育提供体制・医療DX・介護現場の生産性向上などに関するダッシュボード（デジタル庁、https://www.digital.go.jp/resources）を加工して作成
   en: |-
-    Data of the policy dashboards and surveys that the Digital Agency publishes on its website, covering the management of water utilities, national administrative procedures and childcare waitlists.
+    Data of the policy dashboards and surveys that the Digital Agency publishes on its website, covering water supply, national administrative procedures, childcare, healthcare and nursing care.
 
-    - water_supply: Management indicators and accounts by water utility (from fiscal 2014)
+    - water_supply: Management indicators and accounts by water utility
     - administrative_procedures: Administrative procedures under national laws
-    - childcare: Applicants, capacity and waitlists of childcare facilities by municipality (from fiscal 2015)
+    - childcare: Applicants, capacity and waitlists of childcare facilities by municipality
+    - healthcare: Spread of electronic prescriptions and others
 
-    Source: Created by processing the dashboards on water supply and childcare, the survey of administrative procedures, and Japan Dashboard on local finance (Digital Agency, https://www.digital.go.jp/resources)
+    Source: Created by processing the dashboards on water supply, childcare, healthcare, nursing care and local finance, and the survey of administrative procedures (Digital Agency, https://www.digital.go.jp/resources)
 topics:
   - デジタル庁
   - ダッシュボード
   - 水道
   - 行政手続
   - 待機児童
+  - 医療DX
+  - 介護
 language: ja
 licenses:
   - JP-PDL-1.0
@@ -42,6 +46,24 @@ sources:
   - id: municipal-finance
     title: 地方財政（市町村ごと）に関するダッシュボード
     url: https://www.digital.go.jp/resources/japandashboard/municipal-finance
+  - id: healthcare-dx
+    title: 医療DXに関するダッシュボード
+    url: https://www.digital.go.jp/resources/govdashboard/healthcare-dx
+  - id: electronic-prescription
+    title: 電子処方箋の導入状況に関するダッシュボード
+    url: https://www.digital.go.jp/resources/govdashboard/electronic-prescription
+  - id: electronic-medical-record
+    title: 電子カルテの導入状況に関するダッシュボード
+    url: https://www.digital.go.jp/resources/govdashboard/electronic-medical-record
+  - id: medical-subsidies
+    title: 自治体が実施する健康・医療・介護分野の事業のデジタル化（PMH）ー医療費助成に関するダッシュボード
+    url: https://www.digital.go.jp/resources/govdashboard/pmh-medical-expense-subsidies
+  - id: refill-prescription
+    title: リフィル処方箋の認知率や利用状況に関するダッシュボード
+    url: https://www.digital.go.jp/resources/govdashboard/refill-prescription
+  - id: nursing-care-productivity
+    title: 介護現場の生産性向上に関するダッシュボード
+    url: https://www.digital.go.jp/resources/govdashboard/nursing-care-productivity
 contributors:
   - id: digital-agency
     title: デジタル庁
@@ -64,3 +86,11 @@ schemas:
     title:
       ja: 保育
       en: Childcare
+  - name: healthcare
+    title:
+      ja: 医療
+      en: Healthcare
+  - name: nursing_care
+    title:
+      ja: 介護
+      en: Nursing care

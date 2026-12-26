@@ -9,6 +9,15 @@
 | `water_supply.utilities_annual` | 水道事業者の経営主体、給水人口の規模、主な水源、類似団体の区分 |
 | `administrative_procedures.procedures` | 国の法令に基づく行政手続の一覧。オンライン化の状況、件数、手数料、添付書類 |
 | `childcare.enrollment_by_city_annual` | 市区町村ごとの保育所等の申込者、定員、利用児童、待機児童（2015 年度から） |
+| `healthcare.indicators_monthly` | マイナ保険証、電子カルテ、電子処方箋、医療費助成のオンライン資格確認の全国の指標 |
+| `healthcare.electronic_prescription_adoption_by_prefecture_monthly`<br>`healthcare.electronic_prescription_adoption_by_city_monthly` | 電子処方箋を導入している病院・診療所・薬局の数と割合 |
+| `healthcare.dispensing_results_by_prefecture_monthly` | 電子処方箋管理サービスに登録された調剤結果の数 |
+| `healthcare.electronic_medical_record_adoption_by_prefecture` | 電子カルテを導入している病院と医科診療所の数と割合 |
+| `healthcare.refill_prescriptions_by_prefecture_annual`<br>`healthcare.refill_prescription_survey_answers` | リフィル処方箋の発行件数と、認知や利用の調査 |
+| `healthcare.medical_subsidies_by_prefecture`<br>`healthcare.medical_subsidies_by_city` | 医療費助成のオンライン資格確認に対応している自治体。制度別 |
+| `healthcare.medical_subsidy_facilities` | 医療費助成のオンライン資格確認を導入している病院・診療所・薬局 |
+| `healthcare.medical_subsidy_verifications_by_local_government_monthly` | 医療費助成のオンライン資格確認の件数 |
+| `nursing_care.indicators_annual`<br>`nursing_care.technology_adoption_by_prefecture`<br>`nursing_care.productivity_add_on_annual` | 介護の現場でのテクノロジーの導入、残業時間、離職率など |
 
 ```sql
 -- 給水の費用を料金でまかなえていない水道事業者
@@ -21,8 +30,9 @@ LIMIT 20
 
 - 水道の `local_government_code` は、企業団では一部事務組合のコードです。市区町村の表とは結合できません
 - 水道の割合の列は 1 を 100% とする小数です
-- 保育のファイルには市区町村の名前だけがあります。コードは、同じサイトの「地方財政（市町村ごと）に関するダッシュボード」の一覧から付けています
+- 月次の表は、配布元のファイルに載らなくなった月の行も残します
+- 保育と医療のファイルには市区町村の名前だけがあります。コードは、同じサイトの「地方財政（市町村ごと）に関するダッシュボード」の一覧から付けています
 
 ## 出典と利用条件
 
-[水道事業等の経営状況に関するダッシュボード](https://www.digital.go.jp/resources/govdashboard/watersupply)、[行政手続等の棚卸調査結果等](https://www.digital.go.jp/resources/procedures-survey-results)、[保育提供体制に関するダッシュボード](https://www.digital.go.jp/resources/govdashboard/childcare)、[地方財政（市町村ごと）に関するダッシュボード](https://www.digital.go.jp/resources/japandashboard/municipal-finance)（デジタル庁）を加工して作成しています。デジタル庁のウェブサイトの[コピーライトポリシー](https://www.digital.go.jp/copyright-policy)は公共データ利用規約（第 1.0 版）です。使うときは出典と加工したことを書いてください。
+[水道事業等の経営状況に関するダッシュボード](https://www.digital.go.jp/resources/govdashboard/watersupply)、[行政手続等の棚卸調査結果等](https://www.digital.go.jp/resources/procedures-survey-results)、[保育提供体制に関するダッシュボード](https://www.digital.go.jp/resources/govdashboard/childcare)、[医療DXに関するダッシュボード](https://www.digital.go.jp/resources/govdashboard/healthcare-dx)、[介護現場の生産性向上に関するダッシュボード](https://www.digital.go.jp/resources/govdashboard/nursing-care-productivity)、[地方財政（市町村ごと）に関するダッシュボード](https://www.digital.go.jp/resources/japandashboard/municipal-finance)（デジタル庁）を加工して作成しています。デジタル庁のウェブサイトの[コピーライトポリシー](https://www.digital.go.jp/copyright-policy)は公共データ利用規約（第 1.0 版）です。使うときは出典と加工したことを書いてください。

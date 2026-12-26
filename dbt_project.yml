@@ -28,6 +28,16 @@ models:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
+    healthcare:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    nursing_care:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
     municipalities:
       raw:
         +materialized: ephemeral

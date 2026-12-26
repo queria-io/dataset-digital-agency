@@ -1,0 +1,55 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 電子処方箋の調剤結果の登録（都道府県別・月次）
+  en: Registration of dispensing results (by prefecture, monthly)
+description:
+  ja: |-
+    薬局が電子処方箋管理サービスに登録した調剤結果の数と、調剤した処方箋に占める割合です。1 行が 1 都道府県・1 か月です。
+
+    - 直近の月の処方箋の枚数は配布元の推計です。割合が 1 を超えることがあり、後の月に値が変わります
+  en: |-
+    Dispensing results that pharmacies registered with the electronic prescription service, and their share of prescriptions dispensed. One row is one prefecture and month.
+
+    - The number of prescriptions in recent months is an estimate by the publisher. The ratio can exceed 1 and values change later
+topics:
+  - 電子処方箋
+  - 調剤
+  - 薬局
+  - 医療DX
+sources:
+  - electronic-prescription
+columns:
+  - name: month
+    title:
+      ja: 年月
+      en: Month
+    description:
+      ja: その月の 1 日
+      en: "First day of the month"
+  - name: prefecture
+    title:
+      ja: 都道府県
+      en: Prefecture
+    dimension: categorical
+  - name: dispensing_results
+    title:
+      ja: 調剤結果の登録数
+      en: Dispensing results registered
+  - name: dispensed_prescriptions
+    title:
+      ja: 薬局が調剤した処方箋
+      en: Prescriptions dispensed by pharmacies
+  - name: dispensing_result_ratio
+    title:
+      ja: 調剤結果の登録率
+      en: Dispensing result registration ratio
+    description:
+      ja: 1 を 100% とする小数
+      en: "Decimal where 1 means 100%"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"

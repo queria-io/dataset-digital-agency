@@ -31,9 +31,19 @@ def test_members_match_the_file_name():
 @pytest.mark.parametrize("encoding", ["utf-8-sig", "cp932"])
 def test_records_skip_blank_rows(encoding):
     rows = da.read_rows("a.csv", "番号,\n年度,名前\n2024,水道\n,\n".encode(encoding))
-    assert list(da.records(rows, 1)) == [{"年度": "2024", "名前": "水道"}]
+    assert list(da.records(rows, da.Source("", "", header=1))) == [{"年度": "2024", "名前": "水道"}]
 
 
 def test_records_with_the_same_heading_stop():
     with pytest.raises(ValueError, match="同じ名前"):
-        list(da.records([["年度", "年度"], ["1", "2"]], 0))
+        list(da.records([["年度", "年度"], ["1", "2"]], da.Source("", "")))
+
+
+def test_records_join_two_heading_rows():
+    rows = [["", "病院", "病院"], ["年月", "導入率", "導入施設数"], ["2026-11-01", "0.5", "2"]]
+    assert list(da.records(rows, da.Source("", "", header_rows=2))) == [{"年月": "2026-11-01", "病院_導入率": "0.5", "病院_導入施設数": "2"}]
+
+
+def test_by_month():
+    rows = [{"時点": month, "値": value} for month, value in (("2026-11-01", "1"), ("2026-10-01", "2"), ("2026-11-01", "3"))]
+    assert {month: [row["値"] for row in group] for month, group in da.by_month(rows).items()} == {"2026-10-01": ["2"], "2026-11-01": ["1", "3"]}

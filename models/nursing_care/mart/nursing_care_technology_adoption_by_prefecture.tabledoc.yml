@@ -1,0 +1,56 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 介護のテクノロジーの導入割合（都道府県別）
+  en: Technology adoption in nursing care (by prefecture)
+description:
+  ja: |-
+    ICT・介護ロボット等を導入した事業所の割合と、ケアプランデータ連携システムを使う市区町村の割合です。1 行が 1 都道府県・1 分類です。
+
+    - 公表されている最新の値だけを持ちます。時点は元のファイルにありません
+  en: |-
+    Share of providers that have adopted ICT or care robots, and share of municipalities where the care plan data exchange system is used. One row is one prefecture and category.
+
+    - Only the latest published values are held. The source file does not give their date
+topics:
+  - 介護
+  - 介護ロボット
+  - ICT
+  - ケアプラン
+sources:
+  - nursing-care-productivity
+columns:
+  - name: prefecture
+    title:
+      ja: 都道府県
+      en: Prefecture
+    dimension: categorical
+  - name: technology
+    title:
+      ja: テクノロジー
+      en: Technology
+    description:
+      ja: ICT・介護ロボット等、ケアプランデータ連携システム
+      en: "ICT and care robots (ICT・介護ロボット等) or the care plan data exchange system (ケアプランデータ連携システム)"
+    dimension: categorical
+  - name: category
+    title:
+      ja: 分類
+      en: Category
+    description:
+      ja: ICT 等はサービスの種類、連携システムは指標の種類
+      en: "Service type for ICT and care robots, kind of indicator for the exchange system"
+    dimension: categorical
+  - name: ratio
+    title:
+      ja: 割合
+      en: Share
+    description:
+      ja: 1 を 100% とする小数
+      en: "Decimal where 1 means 100%"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"
