@@ -1,0 +1,233 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 自治体のシステムの共同調達
+  en: Joint procurement of local government systems
+description:
+  ja: |-
+    都道府県と市区町村が共同で調達した情報システムやサービスの一覧です。1 行が 1 つの調達で、参加する自治体の数、費用の規模と分け方、事業者、経緯と課題を収録しています。
+
+    - 公表されている最新の一覧だけを持ちます
+  en: |-
+    Information systems and services procured jointly by prefectures and municipalities. One row is one procurement, with the number of participants, cost range and allocation, vendor, background and issues.
+
+    - Only the latest published list is held
+topics:
+  - 共同調達
+  - 自治体DX
+  - 情報システム
+  - 都道府県
+sources:
+  - joint-procurement
+columns:
+  - name: procurement_id
+    title:
+      ja: 案件 ID
+      en: Procurement ID
+  - name: system_category
+    title:
+      ja: システムの分類
+      en: System category
+    description:
+      ja: 総務部門、事業部門、ツール等
+      en: "General affairs (総務部門), services (事業部門) or tools (ツール等)"
+    dimension: categorical
+  - name: system_name
+    title:
+      ja: システムの名前
+      en: System name
+    dimension: categorical
+  - name: subsystem_1
+    title:
+      ja: サブシステム 1
+      en: Subsystem 1
+  - name: subsystem_2
+    title:
+      ja: サブシステム 2
+      en: Subsystem 2
+  - name: prefecture
+    title:
+      ja: 都道府県
+      en: Prefecture
+    dimension: categorical
+  - name: service_name
+    title:
+      ja: サービスの名前
+      en: Service name
+  - name: service_url
+    title:
+      ja: サービスの URL
+      en: Service URL
+  - name: marketplace_url
+    title:
+      ja: デジタルマーケットプレイス
+      en: Digital Marketplace URL
+    description:
+      ja: 政府のデジタルマーケットプレイスにあるサービスのページ
+      en: "Page of the service in the government's Digital Marketplace"
+  - name: environment_type
+    title:
+      ja: システムの環境
+      en: System environment
+    description:
+      ja: クラウドサービス導入、オンプレミス開発、その他
+      en: "Cloud service (クラウドサービス導入), on-premises (オンプレミス開発) or other (その他)"
+    dimension: categorical
+  - name: vendor
+    title:
+      ja: 事業者
+      en: Vendor
+  - name: introduction_year
+    title:
+      ja: 導入した年
+      en: Year introduced
+  - name: introduction_month
+    title:
+      ja: 導入した月
+      en: Month introduced
+  - name: is_used_by_prefecture
+    title:
+      ja: 都道府県も使うか
+      en: Used by the prefecture
+  - name: participating_local_governments
+    title:
+      ja: 参加する自治体の数
+      en: Participating local governments
+  - name: participating_population
+    title:
+      ja: 参加する自治体の人口
+      en: Population of participants
+    description:
+      ja: 単位は人。元の値は万人
+      en: "In people. The source is in units of 10,000"
+  - name: participating_staff_members
+    title:
+      ja: 参加する自治体の職員数
+      en: Staff of participants
+    description:
+      ja: 単位は人。元の値は千人
+      en: "In people. The source is in thousands"
+  - name: is_cost_shared_by_prefecture
+    title:
+      ja: 都道府県の負担があるか
+      en: Prefecture shares the cost
+  - name: initial_cost_range
+    title:
+      ja: 初期費用の規模
+      en: Initial cost range
+    description:
+      ja: 1億-3億 など。単位は円
+      en: "Ranges in yen, such as 1億-3億 (100 to 300 million)"
+    dimension: categorical
+  - name: initial_cost_items
+    title:
+      ja: 初期費用の内訳
+      en: Initial cost items
+  - name: annual_cost_range
+    title:
+      ja: 年間の費用の規模
+      en: Annual cost range
+    description:
+      ja: 1億-3億 など。単位は円
+      en: "Ranges in yen, such as 1億-3億 (100 to 300 million)"
+    dimension: categorical
+  - name: annual_cost_items
+    title:
+      ja: 年間の費用の内訳
+      en: Annual cost items
+  - name: has_subsidy
+    title:
+      ja: 補助金があるか
+      en: Has a subsidy
+  - name: subsidy_name
+    title:
+      ja: 補助金の名前
+      en: Subsidy name
+  - name: cost_allocation_type
+    title:
+      ja: 費用の分け方の種類
+      en: Cost allocation type
+  - name: cost_allocation
+    title:
+      ja: 費用の分け方
+      en: Cost allocation
+  - name: selection_method
+    title:
+      ja: 事業者の選び方
+      en: Vendor selection method
+    dimension: categorical
+  - name: specification_body
+    title:
+      ja: 仕様書を作る主体
+      en: Body that writes specifications
+  - name: selection_body
+    title:
+      ja: 事業者を選ぶ主体
+      en: Body that selects the vendor
+  - name: contract_body
+    title:
+      ja: 契約を結ぶ主体
+      en: Body that signs the contract
+  - name: tender_guide_availability
+    title:
+      ja: 入札説明書の提供
+      en: Availability of the tender guide
+    description:
+      ja: 可、否、資料（URL がある）
+      en: "Available (可), not available (否) or published at the URL (資料)"
+  - name: tender_guide_url
+    title:
+      ja: 入札説明書の URL
+      en: URL of the tender guide
+  - name: specification_availability
+    title:
+      ja: 仕様書の提供
+      en: Availability of the specification
+    description:
+      ja: 可、否、資料（URL がある）
+      en: "Available (可), not available (否) or published at the URL (資料)"
+  - name: specification_url
+    title:
+      ja: 仕様書の URL
+      en: URL of the specification
+  - name: evaluation_criteria_availability
+    title:
+      ja: 評価基準の提供
+      en: Availability of the evaluation criteria
+    description:
+      ja: 可、否、資料（URL がある）
+      en: "Available (可), not available (否) or published at the URL (資料)"
+  - name: evaluation_criteria_url
+    title:
+      ja: 評価基準の URL
+      en: URL of the evaluation criteria
+  - name: background
+    title:
+      ja: 調達の経緯
+      en: Background
+  - name: effects
+    title:
+      ja: 調達の効果
+      en: Effects
+  - name: process
+    title:
+      ja: 調達のプロセス
+      en: Process
+  - name: issues
+    title:
+      ja: 調達の課題
+      en: Issues
+  - name: department
+    title:
+      ja: 担当の部門
+      en: Department in charge
+  - name: department_telephone
+    title:
+      ja: 担当の部門の電話番号
+      en: Telephone of the department
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"

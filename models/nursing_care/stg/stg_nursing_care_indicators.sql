@@ -1,0 +1,20 @@
+select
+    cast("年" as integer) as year,
+    {{ number('"生産性向上の取組周知件数"', 'bigint') }} as outreach_participants,
+    {{ number('"デジタル人材の育成数"', 'bigint') }} as digital_training_participants,
+    {{ number('"ICT・介護ロボット等の開発支援件数"', 'bigint') }} as technology_development_matches,
+    {{ number('"ワンストップ窓口の設置件数"', 'bigint') }} as one_stop_offices,
+    {{ number('"生産性向上推進体制加算の取得割合"', 'double') }} as add_on_ratio,
+    {{ number('"ICT・介護ロボット等の導入事業者割合"', 'double') }} as technology_adoption_ratio,
+    {{ number('"ケアプランデータ連携システムの普及自治体割合"', 'double') }} as care_plan_exchange_ratio,
+    {{ number('"ケアプランデータ連携システムの複数事業者活用自治体割合"', 'double') }} as care_plan_exchange_multiple_ratio,
+    {{ number('"介護事業所の委員会設置割合"', 'double') }} as committee_ratio,
+    {{ number('"残業時間の削減"', 'double') }} as overtime_hours_per_month,
+    {{ number('"休暇の取得等"', 'double') }} as paid_leave_days_per_year,
+    {{ number('"離職率"', 'double') }} as turnover_ratio,
+    {{ number('"人員配置率"', 'double') }} as residents_per_staff_member,
+    {{ number('"人員配置率_特養"', 'double') }} as welfare_facility_residents_per_staff_member,
+    {{ number('"人員配置_老健"', 'double') }} as health_facility_residents_per_staff_member,
+    {{ number('"人員配置_特定"', 'double') }} as specified_facility_residents_per_staff_member,
+    "取得元" as source_url
+from {{ ref('raw_nursing_care_indicators') }}

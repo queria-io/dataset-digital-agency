@@ -1,0 +1,80 @@
+name: "digital_agency"
+version: "1.0.0"
+
+profile: "digital_agency"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros", "shared/macros"]
+
+vars:
+  public_names: true
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  digital_agency:
+    +database: digital_agency
+    +materialized: table
+    administrative_procedures:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    childcare:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    education:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    local_government:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    child_welfare:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    analog_regulations:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    digital_identity:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    local_finance:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    healthcare:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    nursing_care:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    municipalities:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    water_supply:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

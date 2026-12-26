@@ -1,0 +1,74 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 市区町村のこども家庭相談の体制（都道府県別・年度次）
+  en: Municipal child and family support (by prefecture, fiscal year)
+description:
+  ja: |-
+    こども家庭センターの設置率、支援が必要な児童の割合、サポートプランの作成割合などの指標です。1 行が 1 都道府県・1 年度・1 指標です。
+
+    - 値は分子 ÷ 分母です。児童人口 10,000 人あたりの職員数だけは、その 10,000 倍です
+    - 指標によって最新の年度が違います
+  en: |-
+    Indicators such as the share of municipalities with a Children and Families Center, the share of children who need support and the share with a support plan. One row is one prefecture, fiscal year and indicator.
+
+    - Values are the numerator divided by the denominator. Only staff per 10,000 children is multiplied by 10,000
+    - The latest fiscal year differs by indicator
+topics:
+  - こども家庭センター
+  - 児童福祉
+  - 要保護児童
+  - 特定妊婦
+sources:
+  - child-family-support
+columns:
+  - name: fiscal_year
+    title:
+      ja: 年度
+      en: Fiscal year
+  - name: prefecture
+    title:
+      ja: 都道府県
+      en: Prefecture
+    description:
+      ja: 全国の行もある
+      en: "Includes rows for the whole country (全国)"
+    dimension: categorical
+  - name: category
+    title:
+      ja: 分類
+      en: Category
+    dimension: categorical
+  - name: indicator_name
+    title:
+      ja: 指標の名前
+      en: Indicator name
+    dimension: categorical
+  - name: value
+    title:
+      ja: 値
+      en: Value
+  - name: numerator_name
+    title:
+      ja: 分子の名前
+      en: Numerator name
+    dimension: categorical
+  - name: numerator
+    title:
+      ja: 分子
+      en: Numerator
+  - name: denominator_name
+    title:
+      ja: 分母の名前
+      en: Denominator name
+    dimension: categorical
+  - name: denominator
+    title:
+      ja: 分母
+      en: Denominator
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"

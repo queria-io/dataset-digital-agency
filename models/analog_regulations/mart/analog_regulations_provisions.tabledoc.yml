@@ -1,0 +1,121 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: アナログ規制の見直し（条項別）
+  en: Review of analog regulations (by provision)
+description:
+  ja: |-
+    目視、対面、書面の掲示などを求める法令の条項と、見直しの状況の一覧です。1 行が 1 つの条項の 1 つの規制です。
+
+    - 配布元は更新を終えています。最後の一覧だけを持ちます
+    - law_name は、e_gov.laws.laws の法令名と結合できます
+  en: |-
+    Provisions of laws that require visual checks, in-person work, posted paper notices and others, with the status of their review. One row is one regulation in one provision.
+
+    - The publisher has stopped updating the list. Only the last list is held
+    - law_name joins to the law names in e_gov.laws.laws
+topics:
+  - アナログ規制
+  - 法令
+  - 規制改革
+  - デジタル原則
+sources:
+  - analog-regulations
+columns:
+  - name: list_name
+    title:
+      ja: 一覧の区分
+      en: List
+    description:
+      ja: 別表１、別表２、新規。番号は区分ごとに付く
+      en: "List 1 (別表１), list 2 (別表２) or added later (新規). Numbers restart in each list"
+    dimension: categorical
+  - name: list_number
+    title:
+      ja: 番号
+      en: Number
+  - name: law_name
+    title:
+      ja: 法令の名前
+      en: Law name
+  - name: ministry
+    title:
+      ja: 所管の省庁
+      en: Ministry in charge
+    dimension: categorical
+  - name: provision
+    title:
+      ja: 条項
+      en: Provision
+  - name: regulation_summary
+    title:
+      ja: 規制の内容
+      en: Summary of the regulation
+  - name: regulation_type
+    title:
+      ja: 規制の類型
+      en: Regulation type
+    description:
+      ja: 目視規制、往訪閲覧、常駐専任、定期検査、書面掲示 など
+      en: "Visual inspection (目視規制), in-person viewing (往訪閲覧), on-site staff (常駐専任), periodic inspection (定期検査), posted notices (書面掲示) and others"
+    dimension: categorical
+  - name: current_phase
+    title:
+      ja: 見直し前の段階
+      en: Phase before the review
+    description:
+      ja: 数字が大きいほどデジタル化が進んだ段階
+      en: "Higher numbers mean further digitalization"
+    dimension: categorical
+  - name: target_phase
+    title:
+      ja: 見直し後の段階
+      en: Phase after the review
+    dimension: categorical
+  - name: is_review_required
+    title:
+      ja: 見直しが必要か
+      en: Review required
+  - name: planned_completion
+    title:
+      ja: 見直しの完了の時期
+      en: Planned completion
+    description:
+      ja: 元の表記のまま
+      en: "As written in the source"
+  - name: schedule_type
+    title:
+      ja: 工程表の種類
+      en: Schedule type
+    dimension: categorical
+  - name: review_method
+    title:
+      ja: 見直しの方法
+      en: Review method
+    dimension: categorical
+  - name: review_status
+    title:
+      ja: 見直しの状況
+      en: Review status
+    description:
+      ja: 完了済み、未了。見直しが不要なら NULL
+      en: "Completed (完了済み) or not completed (未了). NULL if no review is required"
+    dimension: categorical
+  - name: review_details
+    title:
+      ja: 見直しの内容
+      en: Review details
+  - name: incomplete_reason
+    title:
+      ja: 未了の理由
+      en: Reason for not completing
+  - name: new_planned_completion
+    title:
+      ja: 新しい完了の時期
+      en: New planned completion
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"

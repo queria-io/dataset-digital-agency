@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: source
+    database: digital_agency
+    schema: _source
+    tables:
+      - name: healthcare_indicators
+      - name: prescription_adoption_by_prefecture
+      - name: prescription_adoption_by_city
+      - name: dispensing_results
+      - name: medical_subsidy_verifications
+      - name: my_number_monthly
+      - name: public_money_accounts
+      - name: gbiz_id_accounts
+      - name: gbiz_id_corporations
+      - name: gbiz_id_uses
+      - name: finance_comments_by_city
+      - name: finance_comments_by_prefecture

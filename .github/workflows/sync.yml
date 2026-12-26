@@ -1,0 +1,27 @@
+name: Apply
+
+on:
+  push:
+    branches: [main]
+  # 掲載ページの更新は不定期で、多いものは月に 1 回。毎週火曜の 9 時 37 分 (JST) に取り直す
+  schedule:
+    - cron: "37 0 * * 2"
+  workflow_dispatch:
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Queria への書き込みは GitHub Actions の OIDC で 1 時間のトークンを取って行う
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      dataset_name: digital_agency
+      create_dataset: public
+      timeout_minutes: 120
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

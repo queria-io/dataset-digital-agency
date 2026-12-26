@@ -1,0 +1,113 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 水道事業者の区分（年度次）
+  en: Classification of water utilities (fiscal year)
+description:
+  ja: |-
+    水道事業者ごとの経営主体、給水人口の規模、主な水源、類似団体の区分です。1 行が 1 事業者・1 事業種別・1 年度です。
+
+    - 指標の表とは、年度・団体コード・business_type で結合できます
+    - business_type_code が 006 の行と、建設中の用水供給事業などは、指標の表にありません
+  en: |-
+    Operating entity, size of population served, main water source and similar group of each water utility. One row is one utility, business type and fiscal year.
+
+    - It joins to the indicators table on fiscal year, local government code and business_type
+    - Rows with business_type_code 006 and bulk suppliers under construction are not in the indicators table
+topics:
+  - 水道
+  - 地方公営企業
+  - 類似団体
+  - 水源
+sources:
+  - water-supply
+columns:
+  - name: fiscal_year
+    title:
+      ja: 年度
+      en: Fiscal year
+  - name: local_government_code
+    title:
+      ja: 団体コード
+      en: Local government code
+    description:
+      ja: 全国地方公共団体コード（6 桁）。企業団は一部事務組合のコードで、市区町村の表とは結合できない
+      en: "Local government code (6 digits). Joint enterprises have the code of a partial-affairs association, which does not join to municipality tables"
+    entity: city
+  - name: utility_name
+    title:
+      ja: 事業者の名前
+      en: Utility name
+  - name: business_type_code
+    title:
+      ja: 事業の種別のコード
+      en: Business type code
+    description:
+      ja: 001 末端給水事業、002 用水供給事業、005 法適用簡易水道事業、006 末端給水事業のうち簡易水道の分
+      en: "001 retail, 002 bulk, 005 small-scale, 006 the small-scale part of a retail business"
+    dimension: categorical
+  - name: business_type
+    title:
+      ja: 事業の種別
+      en: Business type
+    description:
+      ja: 末端給水事業、用水供給事業、法適用簡易水道事業 など
+      en: "Retail water supply (末端給水事業), bulk water supply (用水供給事業), small-scale water supply (法適用簡易水道事業) and others"
+    dimension: categorical
+  - name: operating_entity
+    title:
+      ja: 経営主体
+      en: Operating entity
+    description:
+      ja: 都道府県営、指定市営、市営、町村営、企業団営
+      en: "Prefecture (都道府県営), designated city (指定市営), city (市営), town or village (町村営) or joint enterprise (企業団営)"
+    dimension: categorical
+  - name: supply_type
+    title:
+      ja: 水道の種類
+      en: Type of water supply
+    description:
+      ja: 上水道事業だけか、簡易水道事業を含むか
+      en: "Whether the business is water supply only or includes small-scale water supply"
+    dimension: categorical
+  - name: profit_status
+    title:
+      ja: 経常損益
+      en: Profit status
+    description:
+      ja: 黒字、赤字、建設中 など
+      en: "Profit (黒字), loss (赤字), under construction (建設中) and others"
+    dimension: categorical
+  - name: population_category
+    title:
+      ja: 給水人口の区分
+      en: Population category
+    dimension: categorical
+  - name: household_use_category
+    title:
+      ja: 家庭用水量の割合
+      en: Household use category
+    description:
+      ja: 有収水量に占める家庭用の割合の区分
+      en: "Category of the share of household use in billed volume"
+    dimension: categorical
+  - name: water_source
+    title:
+      ja: 主な水源
+      en: Main water source
+    description:
+      ja: ダム、地下水、受水（ほかの事業者から水を買う） など
+      en: "Dams (ダム), groundwater (地下水), purchased water (受水) and others"
+    dimension: categorical
+  - name: similar_group_code
+    title:
+      ja: 類似団体区分の記号
+      en: Similar group code
+    dimension: categorical
+  - name: similar_group
+    title:
+      ja: 類似団体区分
+      en: Similar group
+    description:
+      ja: 規模の近い事業者の区分
+      en: "Group of utilities of similar size"
+    dimension: categorical

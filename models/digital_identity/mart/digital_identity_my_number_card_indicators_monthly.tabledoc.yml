@@ -1,0 +1,55 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: マイナンバーカードの普及と利用（全国・月次）
+  en: Spread and use of My Number Cards (national, monthly)
+description:
+  ja: |-
+    マイナンバーカードの保有枚数、健康保険証としての登録、コンビニでの証明書の交付、マイナポータルのログイン数などです。1 行が 1 か月・1 指標です。
+
+    - 「利用登録率」は 1 を 100% とする小数、ほかは枚数・件数・人数です
+    - 累計と月ごとの数があります。どちらかは指標の名前で分かります
+  en: |-
+    My Number Cards held, registrations as insurance cards, certificates issued at convenience stores, logins to Mynaportal and others. One row is one month and indicator.
+
+    - The registration rate (利用登録率) is a decimal where 1 means 100%. Others are numbers of cards, cases or people
+    - Some indicators are cumulative and others monthly. The indicator name shows which
+topics:
+  - マイナンバーカード
+  - マイナ保険証
+  - マイナ免許証
+  - マイナポータル
+  - 公的個人認証
+sources:
+  - my-number-card
+columns:
+  - name: month
+    title:
+      ja: 年月
+      en: Month
+    description:
+      ja: その月の 1 日
+      en: "First day of the month"
+  - name: service_name
+    title:
+      ja: サービスの名前
+      en: Service name
+    description:
+      ja: マイナンバーカード、マイナ保険証、マイナポータル など
+      en: "My Number Card (マイナンバーカード), insurance card (マイナ保険証), Mynaportal (マイナポータル) and others"
+    dimension: categorical
+  - name: indicator_name
+    title:
+      ja: 指標の名前
+      en: Indicator name
+    dimension: categorical
+  - name: value
+    title:
+      ja: 値
+      en: Value
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"

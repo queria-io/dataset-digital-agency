@@ -1,0 +1,99 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 医療費助成のオンライン資格確認の導入施設
+  en: Facilities and online verification of medical subsidies
+description:
+  ja: |-
+    医療機関と薬局の一覧に、医療費助成の受給資格をオンラインで確認できるかを付けたものです。1 行が 1 つの病院・診療所・薬局です。
+
+    - 公表されている最新の一覧だけを持ちます
+  en: |-
+    List of medical institutions and pharmacies, with whether they can verify eligibility for medical subsidies online. One row is one hospital, clinic or pharmacy.
+
+    - Only the latest published list is held
+topics:
+  - 医療機関
+  - 病院
+  - 診療所
+  - 薬局
+  - 医療費助成
+  - オンライン資格確認
+sources:
+  - medical-subsidies
+columns:
+  - name: local_government_code
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: 6 桁
+      en: "6 digits"
+    entity: city
+  - name: city_code
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 5 桁
+      en: "5 digits"
+    entity: city
+  - name: medical_institution_code
+    title:
+      ja: 医療機関等コード
+      en: Medical institution code
+    description:
+      ja: 10 桁。都道府県番号 2 桁、点数表番号 1 桁、医療機関コード 7 桁
+      en: "10 digits: prefecture (2), fee schedule (1) and institution code (7)"
+  - name: name
+    title:
+      ja: 名前
+      en: Name
+  - name: facility_type
+    title:
+      ja: 施設の種類
+      en: Facility type
+    description:
+      ja: 病院、医科診療所、歯科診療所、薬局
+      en: "Hospital (病院), medical clinic (医科診療所), dental clinic (歯科診療所) or pharmacy (薬局)"
+    dimension: categorical
+  - name: prefecture
+    title:
+      ja: 都道府県
+      en: Prefecture
+    dimension: categorical
+  - name: city_and_county
+    title:
+      ja: 市区町村
+      en: Municipality
+  - name: postal_code
+    title:
+      ja: 郵便番号
+      en: Postal code
+    description:
+      ja: 7 桁
+      en: "7 digits"
+  - name: address
+    title:
+      ja: 住所
+      en: Address
+  - name: is_adopted
+    title:
+      ja: 導入済みか
+      en: Adopted
+    description:
+      ja: 医療費助成のオンライン資格確認を使えるか
+      en: "Whether the facility can verify medical subsidies online"
+  - name: month
+    title:
+      ja: 一覧の年月
+      en: Month of the list
+    description:
+      ja: その月の 1 日
+      en: "First day of the month"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"
