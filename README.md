@@ -1,6 +1,6 @@
 # デジタル庁（政策ダッシュボード）
 
-デジタル庁がサイトで公開する、政策ダッシュボードと調査のデータを収録した Queria のデータセット（`queria/digital_agency`）です。毎週取り直します。
+デジタル庁がサイトで公開する、政策ダッシュボードと調査のデータ、重点計画・活動報告・会議の資料の PDF を収録した Queria のデータセット（`queria/digital_agency`）です。毎週取り直します。
 
 | テーブル | 内容 |
 | --- | --- |
@@ -29,6 +29,8 @@
 | `digital_identity.public_money_accounts_monthly`<br>`digital_identity.gbiz_ids_monthly` | 公金受取口座の登録と、GビズID の利用 |
 | `analog_regulations.provisions`<br>`analog_regulations.recording_media_provisions` | 目視や書面の掲示、記録媒体での提出を求める法令の条項と見直しの状況 |
 | `local_finance.comments_by_city_annual`<br>`local_finance.comments_by_prefecture_annual` | 自治体が財政指標の増減の理由を書いた文 |
+| `white_papers.documents`<br>`white_papers.pages` | 重点計画と活動報告の PDF（2021 年から）と、ページごとの文字起こし |
+| `councils.materials`<br>`councils.pages` | [会議等](https://www.digital.go.jp/councils)の一覧にある会議の資料の PDF と、府省が作った資料のページごとの文字起こし |
 
 ```sql
 -- 給水の費用を料金でまかなえていない水道事業者
@@ -43,6 +45,8 @@ LIMIT 20
 - 水道の割合の列は 1 を 100% とする小数です
 - 月次の表と財政の分析コメントは、配布元のファイルに載らなくなった分の行も残します
 - 保育と医療のファイルには市区町村の名前だけがあります。コードは、同じサイトの「地方財政（市町村ごと）に関するダッシュボード」の一覧から付けています
+- 会議の資料のうち、企業・団体・有識者が出したものと作成者が分からないものは、題名とリンクだけです
+- PDF の文字起こしのうち、文字の入っていないページは国立国会図書館の [NDLOCR-Lite](https://github.com/ndl-lab/ndlocr-lite)（CC BY 4.0）で画像から読んだもので、読み誤りがあります（`transcription` が `ocr`）
 
 ## 出典と利用条件
 

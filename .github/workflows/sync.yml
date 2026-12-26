@@ -22,6 +22,7 @@ jobs:
     with:
       dataset_name: digital_agency
       create_dataset: public
-      timeout_minutes: 120
+      # 会議の資料は 1 回に 90 分まで取得し、残りは次の回に続ける
+      timeout_minutes: 240
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
