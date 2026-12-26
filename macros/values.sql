@@ -1,0 +1,29 @@
+{# 空欄を NULL にする #}
+{% macro presence(column) -%}
+nullif({{ column }}, '')
+{%- endmacro %}
+
+{# 空欄を NULL にして数値にする。読めない値はエラーにする #}
+{% macro number(column, type='double') -%}
+cast({{ presence(column) }} as {{ type }})
+{%- endmacro %}
+
+{# 「001:末端給水事業」「1 申請等」のような値の、先頭の番号を除く。「; 」で区切った複数の値はそれぞれ除く #}
+{% macro without_number(column) -%}
+nullif(regexp_replace({{ column }}, '(^|; )\d+(-\d+)?[: ]', '\1', 'g'), '')
+{%- endmacro %}
+
+{# 5 桁の市区町村コードに検査数字を付けて、6 桁の全国地方公共団体コードにする #}
+{% macro with_check_digit(column) -%}
+{{ column }} || (
+    (11 - (
+        cast({{ column }}[1] as integer) * 6 + cast({{ column }}[2] as integer) * 5 + cast({{ column }}[3] as integer) * 4
+        + cast({{ column }}[4] as integer) * 3 + cast({{ column }}[5] as integer) * 2
+    ) % 11) % 10
+)
+{%- endmacro %}
+
+{# ファイルによって字体が違う市区町村の名前をそろえる #}
+{% macro city_name(column) -%}
+replace({{ column }}, '梼原町', '檮原町')
+{%- endmacro %}
