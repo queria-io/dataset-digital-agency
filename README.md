@@ -51,3 +51,7 @@ LIMIT 20
 ## 出典と利用条件
 
 デジタル庁のウェブサイトの[政策データダッシュボード](https://www.digital.go.jp/resources/govdashboard)と[Japan Dashboard](https://www.digital.go.jp/resources/japandashboard)などのデータを加工して作成しています。掲載ページの一覧は [tabledoc.yml](tabledoc.yml) の `sources` にあり、各行の `source_url` 列に元のファイルの URL を入れています。デジタル庁のウェブサイトの[コピーライトポリシー](https://www.digital.go.jp/copyright-policy)は公共データ利用規約（第 1.0 版）です。使うときは出典と加工したことを書いてください。
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
