@@ -23,15 +23,26 @@ description:
 
     Source: Created by processing the policy dashboards, Japan Dashboard, the survey of administrative procedures and others (Digital Agency, https://www.digital.go.jp/resources)
 topics:
-  - デジタル庁
-  - ダッシュボード
-  - 水道
-  - 行政手続
-  - 待機児童
-  - 医療DX
-  - 介護
-  - マイナンバーカード
-  - 自治体DX
+  ja:
+    - デジタル庁
+    - ダッシュボード
+    - 水道
+    - 行政手続
+    - 待機児童
+    - 医療DX
+    - 介護
+    - マイナンバーカード
+    - 自治体DX
+  en:
+    - Digital Agency
+    - dashboards
+    - water supply
+    - administrative procedures
+    - childcare waiting lists
+    - digital health
+    - long-term care
+    - My Number Card
+    - digital local government
 language: ja
 licenses:
   - JP-PDL-1.0
