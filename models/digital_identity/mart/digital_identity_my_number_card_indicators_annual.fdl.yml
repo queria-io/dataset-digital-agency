@@ -1,0 +1,63 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: digital_identity.my_number_card_indicators_annual
+title:
+  ja: マイナンバーカードの利用（全国・年次）
+  en: Use of My Number Cards (national, annual)
+description:
+  ja: |-
+    確定申告、引越し、パスポートの申請、コンビニでの証明書の交付などでのマイナンバーカードの利用と、比べるための全体の件数です。1 行が 1 年・1 指標です。
+
+    - 確定申告の人数は、元の値（千人）を人に直しています
+    - 「マイナンバーカード方式による申告人数」の行の値は、確定申告をした全員の数です。元の Excel の指標名のままにしています。マイナンバーカード方式の人数は、名前が「_確定申告会場」「_自宅等」で終わる 2 つの行を足して求めます
+  en: |-
+    Use of My Number Cards for tax returns, moving, passport applications, certificates at convenience stores and others, with total numbers for comparison. One row is one year and indicator.
+
+    - Numbers of people filing tax returns are converted from thousands to people
+    - The row named マイナンバーカード方式による申告人数 holds everyone who filed a tax return. The name is kept as in the source Excel file. To get the number who filed with a My Number Card, add the two rows whose names end in _確定申告会場 and _自宅等
+topics:
+  - マイナンバーカード
+  - 確定申告
+  - 引越し
+  - パスポート
+sources:
+  - my-number-card
+columns:
+  - name: year
+    title:
+      ja: 年
+      en: Year
+  - name: period_type
+    title:
+      ja: 期間の種類
+      en: Period type
+    description:
+      ja: 年は 1 月から、年度は 4 月から
+      en: "Calendar year from January (年) or fiscal year from April (年度)"
+    dimension: categorical
+  - name: service_name
+    title:
+      ja: サービスの名前
+      en: Service name
+    description:
+      ja: マイナンバーカード、マイナ保険証、マイナポータル など
+      en: "My Number Card (マイナンバーカード), insurance card (マイナ保険証), Mynaportal (マイナポータル) and others"
+    dimension: categorical
+  - name: indicator_name
+    title:
+      ja: 指標の名前
+      en: Indicator name
+    dimension: categorical
+  - name: value
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: 件数、人数、自治体の数
+      en: "Number of cases, people or local governments"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"

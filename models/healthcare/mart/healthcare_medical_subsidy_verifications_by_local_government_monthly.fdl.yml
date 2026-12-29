@@ -1,0 +1,75 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: healthcare.medical_subsidy_verifications_by_local_government_monthly
+title:
+  ja: 医療費助成のオンライン資格確認の件数（自治体別・月次）
+  en: Online verifications of medical subsidies (by local government, monthly)
+description:
+  ja: '医療機関と薬局が、医療費助成の受給資格をオンラインで確認した件数です。1 行が 1 自治体・1 か月です。
+
+
+    - city_and_county が NULL の行は都道府県の制度の件数で、市区町村の合計ではありません
+
+    - 配布元は最新の月だけを公開しています。過去の月は、このデータセットが取り込みを始めた月からあります'
+  en: 'Times medical institutions and pharmacies verified eligibility for medical
+    subsidies online. One row is one local government and month.
+
+
+    - Rows with NULL city_and_county are for programs of the prefecture, not totals
+    of municipalities
+
+    - The publisher releases only the latest month. Past months are held from the
+    month this dataset started collecting'
+topics:
+- 医療費助成
+- オンライン資格確認
+- マイナンバーカード
+- 市区町村
+sources:
+- medical-subsidies
+columns:
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  description:
+    ja: 6 桁。都道府県の行は NULL
+    en: 6 digits. NULL for prefectures
+  entity: jp.city
+- name: city_code
+  title:
+    ja: 市区町村コード
+    en: Municipality code
+  description:
+    ja: 5 桁。都道府県の行は NULL
+    en: 5 digits. NULL for prefectures
+  entity: jp.city
+- name: month
+  title:
+    ja: 年月
+    en: Month
+  description:
+    ja: その月の 1 日
+    en: First day of the month
+- name: prefecture
+  title:
+    ja: 都道府県
+    en: Prefecture
+  dimension: categorical
+- name: city_and_county
+  title:
+    ja: 市区町村
+    en: Municipality
+  description:
+    ja: 都道府県の行は NULL
+    en: NULL for prefectures
+- name: verifications
+  title:
+    ja: 確認した件数
+    en: Verifications
+- name: source_url
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: この行を取り出したファイルの URL
+    en: URL of the file this row was taken from

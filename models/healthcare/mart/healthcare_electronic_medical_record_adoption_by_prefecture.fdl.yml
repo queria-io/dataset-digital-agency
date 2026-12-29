@@ -1,0 +1,71 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: healthcare.electronic_medical_record_adoption_by_prefecture
+title:
+  ja: 電子カルテの導入状況（都道府県別）
+  en: Adoption of electronic medical records (by prefecture)
+description:
+  ja: |-
+    電子カルテを導入している病院と医科診療所の数と割合です。オンライン資格確認システムを導入している施設へのアンケートの結果で、1 行が 1 都道府県・1 種類の施設です。
+
+    - 公表されている最新の調査だけを持ちます
+  en: |-
+    Number and share of hospitals and medical clinics that have adopted electronic medical records, from a survey of facilities with the online eligibility verification system. One row is one prefecture and facility type.
+
+    - Only the latest published survey is held
+topics:
+  - 電子カルテ
+  - 病院
+  - 診療所
+  - 医療DX
+sources:
+  - electronic-medical-record
+columns:
+  - name: month
+    title:
+      ja: 調査の年月
+      en: Survey month
+    description:
+      ja: その月の 1 日
+      en: "First day of the month"
+  - name: prefecture
+    title:
+      ja: 都道府県
+      en: Prefecture
+    dimension: categorical
+  - name: facility_type
+    title:
+      ja: 施設の種類
+      en: Facility type
+    description:
+      ja: 病院、医科診療所
+      en: "Hospital (病院) or medical clinic (医科診療所)"
+    dimension: categorical
+  - name: adopting_facilities
+    title:
+      ja: 導入している施設
+      en: Facilities with electronic medical records
+  - name: surveyed_facilities
+    title:
+      ja: 回答した施設
+      en: Facilities that answered
+  - name: adoption_ratio
+    title:
+      ja: 導入率
+      en: Adoption ratio
+    description:
+      ja: 導入している施設 ÷ 回答した施設。1 を 100% とする小数
+      en: "Facilities with electronic medical records divided by facilities that answered. 1 means 100%"
+  - name: response_ratio
+    title:
+      ja: アンケートの回答率
+      en: Response ratio
+    description:
+      ja: 1 を 100% とする小数
+      en: "Decimal where 1 means 100%"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"

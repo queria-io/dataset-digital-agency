@@ -1,0 +1,142 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: nursing_care.indicators_annual
+title:
+  ja: 介護現場の生産性向上の指標（全国・年次）
+  en: Indicators of productivity in nursing care (national, annual)
+description:
+  ja: |-
+    介護の現場でのテクノロジーの導入、職員の残業時間や離職率、職員 1 人あたりの利用者の数などの全国の指標です。1 行が 1 年です。
+
+    - 指標によって調査の年が違い、値が無い年は NULL です
+    - 割合の列（_ratio）は 1 を 100% とする小数です
+  en: |-
+    National indicators such as technology adoption in nursing care, staff overtime and turnover, and residents per staff member. One row is one year.
+
+    - Survey years differ by indicator. Years without a value are NULL
+    - Ratio columns (_ratio) are decimals where 1 means 100%
+topics:
+  - 介護
+  - 生産性
+  - 離職率
+  - 人員配置
+  - 介護ロボット
+sources:
+  - nursing-care-productivity
+columns:
+  - name: year
+    title:
+      ja: 年
+      en: Year
+  - name: outreach_participants
+    title:
+      ja: 取組の周知の件数
+      en: Outreach participants
+    description:
+      ja: セミナーなどの参加件数と動画の再生回数の合計
+      en: "Total of seminar participants and video views"
+  - name: digital_training_participants
+    title:
+      ja: デジタル人材の研修受講者
+      en: Digital training participants
+    description:
+      ja: 国の育成プログラムを受講した人数の累計
+      en: "Cumulative number of people who took the national training program"
+  - name: technology_development_matches
+    title:
+      ja: 開発支援の件数
+      en: Technology development matches
+    description:
+      ja: 介護ロボット等の開発企業と、投資家などを引き合わせた件数の累計
+      en: "Cumulative matches between developers of care robots and others and investors and others"
+  - name: one_stop_offices
+    title:
+      ja: ワンストップ窓口の数
+      en: One-stop offices
+    description:
+      ja: 都道府県が設置した窓口の累計
+      en: "Cumulative number of offices set up by prefectures"
+  - name: add_on_ratio
+    title:
+      ja: 加算を取得した事業所
+      en: Share of providers with the add-on
+    description:
+      ja: 生産性向上推進体制加算の（Ⅰ）か（Ⅱ）を取得した事業所の割合
+      en: "Share of providers that receive productivity improvement add-on I or II"
+  - name: technology_adoption_ratio
+    title:
+      ja: ICT 等を導入した事業所
+      en: Share of providers with ICT or care robots
+  - name: care_plan_exchange_ratio
+    title:
+      ja: ケアプラン連携の市区町村
+      en: Share of municipalities using care plan data exchange
+    description:
+      ja: 管内の 1 つ以上の事業者がケアプランデータ連携システムを使う市区町村の割合
+      en: "Share of municipalities where at least one provider uses the care plan data exchange system"
+  - name: care_plan_exchange_multiple_ratio
+    title:
+      ja: 3 割以上が連携する市区町村
+      en: Share of municipalities where 30% of providers use the exchange
+    description:
+      ja: 管内の 3 割以上の事業者がケアプランデータ連携システムを使う市区町村の割合
+      en: "Share of municipalities where at least 30% of providers use the care plan data exchange system"
+  - name: committee_ratio
+    title:
+      ja: 委員会のある事業所
+      en: Share of providers with a committee
+    description:
+      ja: 職員の負担を減らす方策などを検討する委員会を設置した事業所の割合
+      en: "Share of providers with a committee on reducing staff workload and similar matters"
+  - name: overtime_hours_per_month
+    title:
+      ja: 残業時間
+      en: Overtime hours per month
+    description:
+      ja: 介護労働実態調査から算出した 1 か月の平均
+      en: "Monthly average calculated from a survey of care workers"
+  - name: paid_leave_days_per_year
+    title:
+      ja: 有給休暇の取得日数
+      en: Paid leave days per year
+    description:
+      ja: 介護労働実態調査から算出した年間の平均
+      en: "Yearly average calculated from a survey of care workers"
+  - name: turnover_ratio
+    title:
+      ja: 介護職員の離職率
+      en: Turnover ratio of care workers
+  - name: residents_per_staff_member
+    title:
+      ja: 職員 1 人あたりの利用者
+      en: Residents per staff member
+    description:
+      ja: 特別養護老人ホーム・老人保健施設・特定施設の全体
+      en: "Total of welfare facilities, health facilities and specified facilities for the elderly"
+  - name: welfare_facility_residents_per_staff_member
+    title:
+      ja: 利用者 特養
+      en: Residents per staff member, welfare facilities
+    description:
+      ja: 特別養護老人ホームの職員 1 人あたりの利用者の数
+      en: "In special nursing homes for the elderly (特別養護老人ホーム)"
+  - name: health_facility_residents_per_staff_member
+    title:
+      ja: 利用者 老健
+      en: Residents per staff member, health facilities
+    description:
+      ja: 老人保健施設の職員 1 人あたりの利用者の数
+      en: "In health facilities for the elderly (老人保健施設)"
+  - name: specified_facility_residents_per_staff_member
+    title:
+      ja: 利用者 特定施設
+      en: Residents per staff member, specified facilities
+    description:
+      ja: 特定施設の職員 1 人あたりの利用者の数
+      en: "In specified facilities such as private homes for the elderly (特定施設)"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"

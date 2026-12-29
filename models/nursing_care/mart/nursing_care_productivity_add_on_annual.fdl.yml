@@ -1,0 +1,65 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: nursing_care.productivity_add_on_annual
+title:
+  ja: 生産性向上推進体制加算の取得割合（全国・年次）
+  en: Providers receiving the productivity improvement add-on (national, annual)
+description:
+  ja: |-
+    介護の現場でテクノロジーを使い続ける事業所に払われる、生産性向上推進体制加算を取得した事業所の割合です。1 行が 1 年・1 種類の加算です。
+  en: |-
+    Share of nursing care providers that receive the productivity improvement add-on, paid to providers that keep using technology. One row is one year and add-on type.
+topics:
+  - 介護
+  - 介護報酬
+  - 加算
+  - 生産性
+sources:
+  - nursing-care-productivity
+columns:
+  - name: year
+    title:
+      ja: 年
+      en: Year
+  - name: add_on_type
+    title:
+      ja: 加算の種類
+      en: Add-on type
+    description:
+      ja: 加算（Ⅰ）、加算（Ⅱ）、2 つの合計（Ⅰ・Ⅱの合算）
+      en: "Add-on I (加算（Ⅰ）), add-on II (加算（Ⅱ）) or both (Ⅰ・Ⅱの合算)"
+    dimension: categorical
+  - name: all_facilities_ratio
+    title:
+      ja: 全体
+      en: All
+    description:
+      ja: 1 を 100% とする小数
+      en: "Decimal where 1 means 100%"
+  - name: welfare_facility_ratio
+    title:
+      ja: 特別養護老人ホーム
+      en: Special nursing homes
+    description:
+      ja: 1 を 100% とする小数
+      en: "Decimal where 1 means 100%"
+  - name: health_facility_ratio
+    title:
+      ja: 老人保健施設
+      en: Health facilities for the elderly
+    description:
+      ja: 1 を 100% とする小数
+      en: "Decimal where 1 means 100%"
+  - name: specified_facility_ratio
+    title:
+      ja: 特定施設
+      en: Specified facilities
+    description:
+      ja: 1 を 100% とする小数
+      en: "Decimal where 1 means 100%"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"

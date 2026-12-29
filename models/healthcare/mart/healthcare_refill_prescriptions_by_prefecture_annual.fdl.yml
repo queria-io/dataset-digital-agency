@@ -1,0 +1,63 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: healthcare.refill_prescriptions_by_prefecture_annual
+title:
+  ja: リフィル処方箋の発行状況（都道府県別・年度次）
+  en: Refill prescriptions issued (by prefecture, fiscal year)
+description:
+  ja: |-
+    一定の期間、同じ処方箋で繰り返し薬を受け取れるリフィル処方箋の発行件数と、発行した医療機関の数です。1 行が 1 都道府県・1 年度です。
+  en: |-
+    Number of refill prescriptions, which let patients receive medicine repeatedly with one prescription for a set period, and of the medical institutions that issued them. One row is one prefecture and fiscal year.
+topics:
+  - リフィル処方箋
+  - 処方箋
+  - 医療機関
+sources:
+  - refill-prescription
+columns:
+  - name: fiscal_year
+    title:
+      ja: 年度
+      en: Fiscal year
+  - name: prefecture
+    title:
+      ja: 都道府県
+      en: Prefecture
+    dimension: categorical
+  - name: refill_issuing_facilities
+    title:
+      ja: 発行した医療機関
+      en: Institutions that issued refill prescriptions
+  - name: medical_facilities
+    title:
+      ja: 全部の医療機関
+      en: All medical institutions
+  - name: refill_issuing_facility_ratio
+    title:
+      ja: 発行した医療機関の割合
+      en: Share of institutions that issued refill prescriptions
+    description:
+      ja: 1 を 100% とする小数
+      en: "Decimal where 1 means 100%"
+  - name: refill_prescriptions
+    title:
+      ja: リフィル処方箋の件数
+      en: Refill prescriptions issued
+  - name: prescriptions
+    title:
+      ja: 全部の処方箋の件数
+      en: All prescriptions issued
+  - name: refill_prescription_ratio
+    title:
+      ja: リフィル処方箋の割合
+      en: Share of refill prescriptions
+    description:
+      ja: 1 を 100% とする小数
+      en: "Decimal where 1 means 100%"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"

@@ -1,0 +1,73 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: local_finance.comments_by_city_annual
+title:
+  ja: 財政指標の分析コメント（市区町村別・年度次）
+  en: Comments on fiscal indicators (by municipality, fiscal year)
+description:
+  ja: '市区町村が、自分の財政指標が上がった・下がった理由と今後の対応を書いた文です。1 行が 1 市区町村・1 年度・1 指標です。
+
+
+    - 配布元は最新の年度だけを公開しています。過去の年度は、このデータセットが取り込みを始めた年度からあります'
+  en: 'Text in which municipalities explain why their fiscal indicators rose or fell
+    and what they will do. One row is one municipality, fiscal year and indicator.
+
+
+    - The publisher releases only the latest fiscal year. Past years are held from
+    the year this dataset started collecting'
+topics:
+- 地方財政
+- 財政指標
+- 経常収支比率
+- 市区町村
+sources:
+- municipal-finance
+columns:
+- name: fiscal_year
+  title:
+    ja: 年度
+    en: Fiscal year
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  description:
+    ja: 6 桁
+    en: 6 digits
+  entity: jp.city
+- name: city_code
+  title:
+    ja: 市区町村コード
+    en: Municipality code
+  description:
+    ja: 5 桁
+    en: 5 digits
+  entity: jp.city
+- name: prefecture
+  title:
+    ja: 都道府県
+    en: Prefecture
+  dimension: categorical
+- name: city_and_county
+  title:
+    ja: 市区町村
+    en: Municipality
+- name: indicator_name
+  title:
+    ja: 指標の名前
+    en: Indicator name
+  description:
+    ja: 経常収支比率、財政力指数、将来負担比率、歳出 など
+    en: Ordinary balance ratio (経常収支比率), financial capability index (財政力指数), future
+      burden ratio (将来負担比率), expenditures (歳出) and others
+  dimension: categorical
+- name: comment
+  title:
+    ja: コメント
+    en: Comment
+- name: source_url
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: この行を取り出したファイルの URL
+    en: URL of the file this row was taken from

@@ -1,0 +1,69 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: digital_identity.gbiz_ids_monthly
+title:
+  ja: GビズID の利用（全国・月次）
+  en: Use of GBizID (national, monthly)
+description:
+  ja: |-
+    事業者が行政のサービスにログインするための GビズID の、アカウントの数、取得している法人の割合、連携するサービスの利用回数です。1 行が 1 か月です。
+
+    - アカウントは、書類かマイナンバーカードで本人を確認するプライムだけです
+  en: |-
+    Accounts of GBizID, which businesses use to log in to government services, the share of corporations that have one and uses of linked services. One row is one month.
+
+    - Accounts are only Prime accounts, which require identity verification by documents or a My Number Card
+topics:
+  - GビズID
+  - 法人
+  - 認証
+  - 行政サービス
+sources:
+  - gbiz-id
+columns:
+  - name: month
+    title:
+      ja: 年月
+      en: Month
+    description:
+      ja: その月の 1 日
+      en: "First day of the month"
+  - name: corporate_accounts
+    title:
+      ja: 法人のアカウント
+      en: Corporate accounts
+    description:
+      ja: その月の数
+      en: "Number for the month"
+  - name: sole_proprietor_accounts
+    title:
+      ja: 個人事業主のアカウント
+      en: Sole proprietor accounts
+    description:
+      ja: その月の数
+      en: "Number for the month"
+  - name: new_corporations
+    title:
+      ja: 新しく取得した法人
+      en: Corporations that newly got an ID
+  - name: corporation_ratio
+    title:
+      ja: 取得している法人の割合
+      en: Share of corporations with an ID
+    description:
+      ja: 株式会社・合名会社・合資会社・合同会社のうち。1 を 100% とする小数
+      en: "Among stock, general partnership, limited partnership and limited liability companies. 1 means 100%"
+  - name: service_uses
+    title:
+      ja: 連携サービスの利用回数
+      en: Uses of linked services
+  - name: service_uses_a_year_earlier
+    title:
+      ja: 前年の同じ月の利用回数
+      en: Uses a year earlier
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"
