@@ -1,0 +1,239 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: healthcare.indicators_monthly
+title:
+  ja: 医療 DX の指標（全国・月次）
+  en: Indicators of digital transformation in healthcare (national, monthly)
+description:
+  ja: |-
+    マイナ保険証、電子カルテ、電子処方箋、医療費助成のオンライン資格確認の普及を示す、全国の指標です。1 行が 1 か月です。
+
+    - 割合の列（_ratio）は 1 を 100% とする小数です
+    - 指標によって公表の時期が違い、まだ公表されていない月は NULL です
+  en: |-
+    National indicators of the spread of My Number Cards used as insurance cards, electronic medical records, electronic prescriptions and online verification of medical subsidies. One row is one month.
+
+    - Ratio columns (_ratio) are decimals where 1 means 100%
+    - Indicators are published at different times. Months not yet published are NULL
+topics:
+  - 医療DX
+  - マイナ保険証
+  - 電子処方箋
+  - 電子カルテ
+  - マイナポータル
+sources:
+  - healthcare-dx
+columns:
+  - name: month
+    title:
+      ja: 年月
+      en: Month
+    description:
+      ja: その月の 1 日
+      en: "First day of the month"
+  - name: health_insurance_card_registrations
+    title:
+      ja: マイナ保険証の登録数
+      en: My Number Card registrations as insurance cards
+  - name: my_number_cards_held
+    title:
+      ja: マイナンバーカードの保有枚数
+      en: My Number Cards held
+  - name: health_insurance_card_registration_ratio
+    title:
+      ja: マイナ保険証の登録率
+      en: Registration ratio
+    description:
+      ja: 登録数 ÷ マイナンバーカードの保有枚数
+      en: "Registrations divided by My Number Cards held"
+  - name: health_insurance_card_users
+    title:
+      ja: マイナ保険証の利用人数
+      en: People who used My Number Cards as insurance cards
+  - name: medical_fee_claims
+    title:
+      ja: レセプトの件数
+      en: Medical fee claims
+  - name: health_insurance_card_use_ratio
+    title:
+      ja: マイナ保険証の利用率
+      en: Use ratio
+    description:
+      ja: 利用人数 ÷ レセプトの件数
+      en: "Users divided by medical fee claims"
+  - name: insurance_verifications
+    title:
+      ja: 保険資格のオンライン確認
+      en: Online insurance verifications
+    description:
+      ja: 医療機関や薬局が、保険の資格情報をオンラインで照会した件数
+      en: "Times medical institutions and pharmacies looked up insurance eligibility online"
+  - name: hospitals_surveyed_on_medical_records
+    title:
+      ja: 電子カルテの回答病院
+      en: Hospitals surveyed on electronic medical records
+    description:
+      ja: 電子カルテのアンケートに回答した病院の数。調査した月だけ
+      en: "Hospitals that answered the survey on electronic medical records. Only in survey months"
+  - name: hospitals_with_medical_records
+    title:
+      ja: 電子カルテのある病院
+      en: Hospitals with electronic medical records
+  - name: hospital_medical_record_ratio
+    title:
+      ja: 電子カルテの導入率 病院
+      en: Adoption ratio of electronic medical records, hospitals
+    description:
+      ja: 回答した病院に占める割合
+      en: "Share of hospitals that answered"
+  - name: clinics_surveyed_on_medical_records
+    title:
+      ja: 電子カルテの回答診療所
+      en: Medical clinics surveyed on electronic medical records
+  - name: clinics_with_medical_records
+    title:
+      ja: 電子カルテのある診療所
+      en: Medical clinics with electronic medical records
+  - name: clinic_medical_record_ratio
+    title:
+      ja: 電子カルテの導入率 診療所
+      en: Adoption ratio of electronic medical records, clinics
+    description:
+      ja: 回答した医科診療所に占める割合
+      en: "Share of medical clinics that answered"
+  - name: online_verification_facilities
+    title:
+      ja: オンライン資格確認の施設
+      en: Facilities with online eligibility verification
+    description:
+      ja: 病院・医科診療所・歯科診療所・薬局の合計
+      en: "Total of hospitals, medical clinics, dental clinics and pharmacies"
+  - name: electronic_prescription_facilities
+    title:
+      ja: 電子処方箋の導入施設
+      en: Facilities with electronic prescriptions
+  - name: electronic_prescription_ratio
+    title:
+      ja: 電子処方箋の導入率
+      en: Adoption ratio of electronic prescriptions
+    description:
+      ja: 電子処方箋の導入施設 ÷ オンライン資格確認の施設
+      en: "Facilities with electronic prescriptions divided by facilities with online eligibility verification"
+  - name: medication_checks
+    title:
+      ja: 重複投薬等のチェック
+      en: Medication checks
+    description:
+      ja: 処方・調剤する薬が、ほかの薬と重複・併用禁忌に当たらないかを調べた件数
+      en: "Checks of prescribed or dispensed drugs for duplication and contraindicated combinations"
+  - name: duplicate_medication_alerts
+    title:
+      ja: 重複投薬のアラート
+      en: Duplicate medication alerts
+  - name: contraindication_alerts
+    title:
+      ja: 併用禁忌のアラート
+      en: Contraindicated combination alerts
+  - name: medication_alerts
+    title:
+      ja: アラートの合計
+      en: Medication alerts
+    description:
+      ja: 重複投薬と併用禁忌の合計
+      en: "Total of duplicate medication and contraindicated combinations"
+  - name: prescription_registrations
+    title:
+      ja: 処方情報の登録数
+      en: Prescriptions registered
+    description:
+      ja: 電子処方箋と引換番号付き紙処方箋の合計
+      en: "Total of electronic prescriptions and paper prescriptions with an exchange number"
+  - name: electronic_prescriptions
+    title:
+      ja: 電子処方箋の登録数
+      en: Electronic prescriptions
+    description:
+      ja: 調剤の結果が電子として登録された処方箋の数
+      en: "Prescriptions whose dispensing result was registered as electronic"
+  - name: numbered_paper_prescriptions
+    title:
+      ja: 引換番号付き紙処方箋
+      en: Paper prescriptions with an exchange number
+  - name: dispensing_results
+    title:
+      ja: 調剤結果の登録数
+      en: Dispensing results registered
+  - name: dispensed_prescriptions
+    title:
+      ja: 薬局が調剤した処方箋
+      en: Prescriptions dispensed by pharmacies
+    description:
+      ja: 直近の月は配布元の推計で、後の月に変わる
+      en: "Recent months are estimates by the publisher and change later"
+  - name: dispensing_result_ratio
+    title:
+      ja: 調剤結果の登録率
+      en: Dispensing result registration ratio
+    description:
+      ja: 調剤結果の登録数 ÷ 薬局が調剤した処方箋
+      en: "Dispensing results divided by prescriptions dispensed"
+  - name: medical_information_views
+    title:
+      ja: 医療情報の閲覧件数
+      en: Views of medical information
+    description:
+      ja: マイナポータルで医療費・薬・健診などを閲覧した件数
+      en: "Views of medical costs, medicines, checkups and others on Mynaportal"
+  - name: personal_health_record_providers
+    title:
+      ja: API で接続する事業者
+      en: Providers connected through the API
+    description:
+      ja: マイナポータルの API で健康の情報を取得するサービスを公開した事業者の数
+      en: "Businesses that released a service that gets health records through the Mynaportal API"
+  - name: medical_subsidy_facilities
+    title:
+      ja: 医療費助成の対応施設
+      en: Facilities that verify medical subsidies online
+    description:
+      ja: 医療費助成の受給資格をオンラインで確認できる医療機関と薬局の数
+      en: "Medical institutions and pharmacies that can verify medical subsidy eligibility online"
+  - name: medical_subsidy_verifications
+    title:
+      ja: 医療費助成のオンライン確認
+      en: Online medical subsidy verifications
+  - name: medical_subsidy_prefectures
+    title:
+      ja: 医療費助成の対応都道府県
+      en: Prefectures that support medical subsidies online
+  - name: medical_subsidy_municipalities
+    title:
+      ja: 医療費助成の対応市区町村
+      en: Municipalities that support medical subsidies online
+  - name: digital_checkup_local_governments
+    title:
+      ja: デジタル健診の自治体
+      en: Local governments with digital checkups
+    description:
+      ja: 母子保健のデジタル健診の実証事業に参加している自治体の数
+      en: "Local governments in the pilot project of digital maternal and child health checkups"
+  - name: digital_checkup_eligible_people
+    title:
+      ja: デジタル健診の対象者
+      en: People eligible for digital checkups
+    description:
+      ja: 累計
+      en: "Cumulative total"
+  - name: digital_checkup_participants
+    title:
+      ja: デジタル健診の受診者
+      en: People who took digital checkups
+    description:
+      ja: 累計
+      en: "Cumulative total"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"

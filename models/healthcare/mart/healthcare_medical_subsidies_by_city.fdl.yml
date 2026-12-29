@@ -1,0 +1,77 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: healthcare.medical_subsidies_by_city
+title:
+  ja: 医療費助成のオンライン資格確認への対応（市区町村別）
+  en: Online verification of medical subsidies (by municipality)
+description:
+  ja: '医療費助成の受給資格を、マイナンバーカードでオンラインに確認できるようにした市区町村を、制度ごとに示します。1 行が 1 市区町村・1 制度です。
+
+
+    - 公表されている最新の状況だけを持ちます
+
+    - 自治体が独自に行う助成は含みません'
+  en: 'Municipalities that let medical institutions verify eligibility for medical
+    subsidies online with a My Number Card, by program. One row is one municipality
+    and program.
+
+
+    - Only the latest published status is held
+
+    - Subsidies that local governments run on their own are not included'
+topics:
+- 医療費助成
+- オンライン資格確認
+- マイナンバーカード
+- 市区町村
+sources:
+- medical-subsidies
+columns:
+- name: local_government_code
+  title:
+    ja: 全国地方公共団体コード
+    en: Local government code
+  description:
+    ja: 6 桁
+    en: 6 digits
+  entity: jp.city
+- name: city_code
+  title:
+    ja: 市区町村コード
+    en: Municipality code
+  description:
+    ja: 5 桁
+    en: 5 digits
+  entity: jp.city
+- name: prefecture
+  title:
+    ja: 都道府県
+    en: Prefecture
+  dimension: categorical
+- name: city_and_county
+  title:
+    ja: 市区町村
+    en: Municipality
+- name: subsidy_name
+  title:
+    ja: 制度の名前
+    en: Subsidy program
+  description:
+    ja: こども医療費助成、精神通院医療 など
+    en: Medical subsidy for children (こども医療費助成), outpatient psychiatric care (精神通院医療)
+      and others
+  dimension: categorical
+- name: support_status
+  title:
+    ja: 対応状況
+    en: Support status
+  description:
+    ja: 対応済み、対応予定、未対応、対象外
+    en: Supported (対応済み), planned (対応予定), not supported (未対応) or not applicable (対象外)
+  dimension: categorical
+- name: source_url
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: この行を取り出したファイルの URL
+    en: URL of the file this row was taken from

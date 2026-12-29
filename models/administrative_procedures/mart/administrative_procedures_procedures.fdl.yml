@@ -1,0 +1,296 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: administrative_procedures.procedures
+title:
+  ja: 国の法令に基づく行政手続の一覧
+  en: Administrative procedures under national laws
+description:
+  ja: |-
+    国の法令に基づく行政手続の一覧です。1 行が 1 つの手続で、根拠の法令、手続をする側と受ける側、オンライン化の状況、件数、手数料、添付書類を収録しています。
+
+    - 公表されている最新の調査（2025 年度）だけを持ちます
+    - 件数（cases など）が NULL の手続は、件数が分からないか、調査の対象ではありません
+    - 手続の名前は、同じ名前の別の手続があります。1 つに決めるときは procedure_id を使ってください
+  en: |-
+    Administrative procedures based on national laws. One row is one procedure, with its governing law, the parties involved, online status, number of cases, fees and attached documents.
+
+    - Only the latest published survey (fiscal 2025) is held
+    - Procedures with NULL counts (cases and others) have an unknown count or are outside the scope of the survey
+    - Different procedures can share a name. Use procedure_id to identify one
+topics:
+  - 行政手続
+  - オンライン化
+  - 申請
+  - 手数料
+  - 添付書類
+  - デジタル化
+  - 法令
+sources:
+  - administrative-procedures
+columns:
+  - name: procedure_id
+    title:
+      ja: 手続 ID
+      en: Procedure ID
+  - name: ministry
+    title:
+      ja: 所管の府省庁
+      en: Ministry in charge
+    dimension: categorical
+  - name: procedure_name
+    title:
+      ja: 手続の名前
+      en: Procedure name
+  - name: law_name
+    title:
+      ja: 根拠の法令
+      en: Governing law
+    description:
+      ja: 法令の名前。e_gov.laws.laws の法令名と結合できる
+      en: "Name of the law. Joins to the law names in e_gov.laws.laws"
+  - name: law_provision
+    title:
+      ja: 根拠の条項
+      en: Governing provision
+  - name: related_provisions
+    title:
+      ja: 関連する条項
+      en: Related provisions
+  - name: related_laws
+    title:
+      ja: 関連する法令
+      en: Related laws
+  - name: procedure_type
+    title:
+      ja: 手続の類型
+      en: Procedure type
+    description:
+      ja: 申請等、申請等に基づく処分通知等、作成・保存等 など
+      en: "Applications (申請等), notices of dispositions based on applications (申請等に基づく処分通知等), preparation and retention (作成・保存等) and others"
+    dimension: categorical
+  - name: actor
+    title:
+      ja: 手続をする側
+      en: Party that carries out the procedure
+    description:
+      ja: 国、地方等、国民等、民間事業者等 など
+      en: "National government (国), local governments (地方等), citizens (国民等), private businesses (民間事業者等) and others"
+    dimension: categorical
+  - name: recipient
+    title:
+      ja: 手続を受ける側
+      en: Recipient
+    dimension: categorical
+  - name: procedure_note
+    title:
+      ja: 手続の補足
+      en: Note on the procedure
+  - name: intermediary
+    title:
+      ja: 経由する機関
+      en: Intermediary
+    dimension: categorical
+  - name: incorporated_agency
+    title:
+      ja: 独立行政法人等の名前
+      en: Name of the incorporated agency
+  - name: local_affairs_type
+    title:
+      ja: 地方の事務の区分
+      en: Type of local government affairs
+    description:
+      ja: 自治事務、第1号法定受託事務 など
+      en: "Autonomous affairs (自治事務), statutory entrusted affairs (法定受託事務) and others"
+    dimension: categorical
+  - name: shared_scope
+    title:
+      ja: 府省共通の範囲
+      en: Scope of shared procedures
+    description:
+      ja: 全府省庁に共通か、一部の府省庁に共通か、共通でないか
+      en: "Whether the procedure is shared by all ministries, by some, or by none"
+    dimension: categorical
+  - name: implementing_ministry
+    title:
+      ja: 実施する府省庁
+      en: Implementing ministry
+    dimension: categorical
+  - name: shared_implementing_ministries
+    title:
+      ja: 共通手続を実施する府省庁
+      en: Ministries implementing the shared procedure
+    description:
+      ja: 複数の値は「; 」で区切る
+      en: "Multiple values are separated by '; '"
+  - name: online_status
+    title:
+      ja: オンライン化の状況
+      en: Online status
+    description:
+      ja: 実施済、未実施、適用除外、その他
+      en: "Available online (実施済), not available (未実施), exempt (適用除外), other (その他)"
+    dimension: categorical
+  - name: online_plan
+    title:
+      ja: オンライン化の予定と懸念
+      en: Plan and concerns about going online
+    dimension: categorical
+  - name: online_note
+    title:
+      ja: オンライン化の補足
+      en: Note on online status
+  - name: online_target_year
+    title:
+      ja: オンライン化の予定の年度
+      en: Planned fiscal year of going online
+    dimension: categorical
+  - name: identity_verification
+    title:
+      ja: 本人確認の方法
+      en: Identity verification method
+    dimension: categorical
+  - name: fee_status
+    title:
+      ja: 手数料の有無
+      en: Whether a fee is charged
+    dimension: categorical
+  - name: fee_payment_methods
+    title:
+      ja: 手数料の納付方法
+      en: Fee payment methods
+    description:
+      ja: 複数の値は「; 」で区切る
+      en: "Multiple values are separated by '; '"
+  - name: fee_note
+    title:
+      ja: 手数料の補足
+      en: Note on fees
+  - name: online_fee_incentive
+    title:
+      ja: オンライン納付の優遇
+      en: Incentive for paying online
+    dimension: categorical
+  - name: processing_time_online
+    title:
+      ja: 処理期間 オンライン
+      en: Processing time, online
+    description:
+      ja: 元の表記のまま（1月、30日 など）
+      en: "As written in the source, such as 1月 (one month) or 30日 (30 days)"
+  - name: processing_time_offline
+    title:
+      ja: 処理期間 オンライン以外
+      en: Processing time, offline
+    description:
+      ja: 元の表記のまま
+      en: "As written in the source"
+  - name: application_system
+    title:
+      ja: 申請の情報システム
+      en: Application system
+    dimension: categorical
+  - name: other_application_systems
+    title:
+      ja: ほかの申請のシステム
+      en: Other application systems
+  - name: processing_system
+    title:
+      ja: 事務処理の情報システム
+      en: Processing system
+    dimension: categorical
+  - name: cases
+    title:
+      ja: 1 年の件数
+      en: Cases per year
+  - name: online_cases
+    title:
+      ja: オンラインの件数
+      en: Online cases
+  - name: offline_cases
+    title:
+      ja: オンライン以外の件数
+      en: Offline cases
+  - name: required_information
+    title:
+      ja: 申請書に書く情報
+      en: Information entered in the application
+    description:
+      ja: 複数の値は「; 」で区切る
+      en: "Multiple values are separated by '; '"
+  - name: attachments
+    title:
+      ja: 添付する書類
+      en: Attached documents
+    description:
+      ja: 複数の値は「; 」で区切る
+      en: "Multiple values are separated by '; '"
+  - name: attachment_reduction
+    title:
+      ja: 添付書類の撤廃と省略
+      en: Abolition or omission of attachments
+    description:
+      ja: 複数の値は「; 」で区切る
+      en: "Multiple values are separated by '; '"
+  - name: attachment_submission_methods
+    title:
+      ja: 添付書類の提出方法
+      en: How attachments are submitted
+    description:
+      ja: 複数の値は「; 」で区切る
+      en: "Multiple values are separated by '; '"
+  - name: attachment_signature
+    title:
+      ja: 添付書類への電子署名
+      en: Electronic signature on attachments
+    description:
+      ja: 複数の値は「; 」で区切る
+      en: "Multiple values are separated by '; '"
+  - name: attachment_format_rules
+    title:
+      ja: 添付の形式を定める規定
+      en: Rules on attachment formats
+    description:
+      ja: 複数の値は「; 」で区切る
+      en: "Multiple values are separated by '; '"
+  - name: attachment_note
+    title:
+      ja: 添付書類の補足
+      en: Note on attachments
+  - name: personal_life_events
+    title:
+      ja: 個人のライフイベント
+      en: Life events of individuals
+    description:
+      ja: 死亡・相続、就職・転職 など
+      en: "Death and inheritance (死亡・相続), employment and job change (就職・転職) and others"
+  - name: corporate_events
+    title:
+      ja: 法人のイベント
+      en: Events of corporations
+    description:
+      ja: 複数の値は「; 」で区切る
+      en: "Multiple values are separated by '; '"
+  - name: related_professions
+    title:
+      ja: 関連する士業
+      en: Related licensed professions
+    description:
+      ja: 複数の値は「; 」で区切る
+      en: "Multiple values are separated by '; '"
+  - name: submission_offices
+    title:
+      ja: 提出する機関
+      en: Offices that accept applications
+    description:
+      ja: 複数の値は「; 」で区切る
+      en: "Multiple values are separated by '; '"
+  - name: submission_note
+    title:
+      ja: 士業と機関の補足
+      en: Note on professions and offices
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"

@@ -1,0 +1,278 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: water_supply.indicators_by_utility_annual
+title:
+  ja: 水道事業の経営指標（事業者別・年度次）
+  en: Management indicators of water utilities (by utility, fiscal year)
+description:
+  ja: '水道料金、料金回収率、老朽化した管路の割合、耐震化率など、水道事業の経営と施設の指標です。1 行が 1 事業者・1 事業種別・1 年度で、2014 年度から収録しています。
+
+
+    - 割合の列（_ratio）は 1 を 100% とする小数です
+
+    - 1 つの事業者が水道事業と用水供給事業などを営むときは、business_type ごとに行があります
+
+    - 簡易水道は、地方公営企業法を適用している事業だけです'
+  en: 'Indicators of the management and facilities of water utilities, including water
+    charges, cost recovery ratio, share of aged pipelines and seismic ratios. One
+    row is one utility, business type and fiscal year, from fiscal 2014.
+
+
+    - Ratio columns (_ratio) are decimals where 1 means 100%
+
+    - A utility that runs both retail and bulk water supply has a row for each business_type
+
+    - Small-scale water supply includes only businesses to which the Local Public
+    Enterprise Act applies'
+topics:
+- 水道
+- 水道料金
+- 地方公営企業
+- 料金回収率
+- 耐震化
+- 老朽化
+- 経営比較分析
+sources:
+- water-supply
+columns:
+- name: fiscal_year
+  title:
+    ja: 年度
+    en: Fiscal year
+- name: local_government_code
+  title:
+    ja: 団体コード
+    en: Local government code
+  description:
+    ja: 全国地方公共団体コード（6 桁）。企業団は一部事務組合のコードで、市区町村の表とは結合できない
+    en: Local government code (6 digits). Joint enterprises have the code of a partial-affairs
+      association, which does not join to municipality tables
+  entity: jp.city
+- name: prefecture
+  title:
+    ja: 都道府県
+    en: Prefecture
+  dimension: categorical
+- name: utility_name
+  title:
+    ja: 事業者の名前
+    en: Utility name
+- name: business_type
+  title:
+    ja: 事業の種別
+    en: Business type
+  description:
+    ja: 末端給水事業、用水供給事業、法適用簡易水道事業 など
+    en: Retail water supply (末端給水事業), bulk water supply (用水供給事業), small-scale water
+      supply (法適用簡易水道事業) and others
+  dimension: categorical
+- name: similar_group_code
+  title:
+    ja: 類似団体区分
+    en: Similar group code
+  description:
+    ja: 給水人口などの規模で分けた区分。名前は utilities_annual の similar_group にある
+    en: Group by size such as population served. Its name is in similar_group of utilities_annual
+  dimension: categorical
+- name: water_supply_population
+  title:
+    ja: 給水人口
+    en: Population served
+  description:
+    ja: 給水区域内に住み、給水を受けている人口
+    en: People living in the service area who receive water
+- name: service_area_km2
+  title:
+    ja: 給水面積
+    en: Service area
+  description:
+    ja: 単位は km2
+    en: In km2
+- name: billed_volume_m3_per_day
+  title:
+    ja: 1 日の有収水量
+    en: Billed water volume per day
+  description:
+    ja: 料金の対象になった水量など。単位は m3/日
+    en: Volume of water charged for, among others. In m3 per day
+- name: pipeline_length_km
+  title:
+    ja: 管路の長さ
+    en: Pipeline length
+  description:
+    ja: 導水管・送水管・配水管の合計。単位は km
+    en: Total of raw water, transmission and distribution pipes. In km
+- name: current_balance_ratio
+  title:
+    ja: 経常収支比率
+    en: Current balance ratio
+  description:
+    ja: 経常収益 ÷ 経常費用。1 を下回ると赤字
+    en: Current revenue divided by current expenses. Below 1 means a deficit
+- name: cost_recovery_ratio
+  title:
+    ja: 料金回収率
+    en: Cost recovery ratio
+  description:
+    ja: 供給単価 ÷ 給水原価。1 を下回ると、給水の費用を料金でまかなえていない
+    en: Unit price divided by unit cost. Below 1, water charges do not cover the cost
+      of supply
+- name: unit_price_yen_per_m3
+  title:
+    ja: 供給単価
+    en: Unit price
+  description:
+    ja: 有収水量 1 m3 あたりの給水収益（円）
+    en: Water supply revenue per m3 of billed water, in yen
+- name: unit_cost_yen_per_m3
+  title:
+    ja: 給水原価
+    en: Unit cost
+  description:
+    ja: 有収水量 1 m3 あたりの費用（円）
+    en: Cost per m3 of billed water, in yen
+- name: household_charge_20m3_13mm_yen
+  title:
+    ja: 家庭用料金 口径 13mm
+    en: Household charge, 13 mm meter
+  description:
+    ja: 1 か月に 20 m3 使ったときの家庭用の料金（円）。用水供給事業では NULL
+    en: Monthly household charge for 20 m3, in yen. NULL for bulk water supply
+- name: household_charge_20m3_20mm_yen
+  title:
+    ja: 家庭用料金 口径 20mm
+    en: Household charge, 20 mm meter
+  description:
+    ja: 1 か月に 20 m3 使ったときの家庭用の料金（円）。用水供給事業では NULL
+    en: Monthly household charge for 20 m3, in yen. NULL for bulk water supply
+- name: billed_volume_ratio
+  title:
+    ja: 有収率
+    en: Billed water ratio
+  description:
+    ja: 有収水量 ÷ 配水量。1 を超える行が元のデータにある
+    en: Billed volume divided by distributed volume. Some source rows exceed 1
+- name: aged_pipeline_ratio
+  title:
+    ja: 管路経年化率
+    en: Aged pipeline ratio
+  description:
+    ja: 法定耐用年数を超えた管路の割合。2015 年度から
+    en: Share of pipelines past their statutory useful life. From fiscal 2015
+- name: pipeline_renewal_ratio
+  title:
+    ja: 管路更新率
+    en: Pipeline renewal ratio
+  description:
+    ja: その年度に更新した管路の割合。2015 年度から
+    en: Share of pipelines renewed in the fiscal year. From fiscal 2015
+- name: transmission_pipe_seismic_ratio
+  title:
+    ja: 導・送水管の耐震適合率
+    en: Seismic conformity of raw and transmission pipes
+  description:
+    ja: 2023 年度から
+    en: From fiscal 2023
+- name: purification_plant_seismic_ratio
+  title:
+    ja: 浄水施設の耐震化率
+    en: Seismic ratio of purification plants
+  description:
+    ja: 施設能力での割合。2023 年度から
+    en: Share by capacity. From fiscal 2023
+- name: service_reservoir_seismic_ratio
+  title:
+    ja: 配水池の耐震化率
+    en: Seismic ratio of service reservoirs
+  description:
+    ja: 有効容量での割合。2023 年度から
+    en: Share by effective volume. From fiscal 2023
+- name: intake_seismic_ratio
+  title:
+    ja: 取水施設の耐震化率
+    en: Seismic ratio of intake facilities
+  description:
+    ja: 施設能力での割合。2023 年度から
+    en: Share by capacity. From fiscal 2023
+- name: critical_facility_pipe_seismic_ratio
+  title:
+    ja: 重要施設への管の耐震化率
+    en: Seismic ratio of pipes to critical facilities
+  description:
+    ja: 避難所や病院などの重要施設につながる水道管。2024 年度だけ
+    en: Pipes connected to critical facilities such as shelters and hospitals. Fiscal
+      2024 only
+- name: purification_plants
+  title:
+    ja: 浄水場の数
+    en: Purification plants
+- name: service_reservoirs
+  title:
+    ja: 配水池の数
+    en: Service reservoirs
+- name: staff_members
+  title:
+    ja: 職員数
+    en: Staff members
+- name: purchased_water_expense_ratio
+  title:
+    ja: 受水費の割合
+    en: Share of purchased water expenses
+  description:
+    ja: 費用の合計に占める受水費の割合
+    en: Purchased water expenses as a share of total expenses
+- name: depreciation_expense_ratio
+  title:
+    ja: 減価償却費の割合
+    en: Share of depreciation
+  description:
+    ja: 費用の合計に占める減価償却費の割合
+    en: Depreciation as a share of total expenses
+- name: personnel_expense_ratio
+  title:
+    ja: 人件費の割合
+    en: Share of personnel expenses
+  description:
+    ja: 費用の合計に占める人件費の割合
+    en: Personnel expenses as a share of total expenses
+- name: power_expense_ratio
+  title:
+    ja: 動力費の割合
+    en: Share of power expenses
+  description:
+    ja: 費用の合計に占める動力費の割合
+    en: Power expenses as a share of total expenses
+- name: chemical_expense_ratio
+  title:
+    ja: 薬品費の割合
+    en: Share of chemical expenses
+  description:
+    ja: 費用の合計に占める薬品費の割合
+    en: Chemical expenses as a share of total expenses
+- name: repair_expense_ratio
+  title:
+    ja: 修繕費の割合
+    en: Share of repair expenses
+  description:
+    ja: 費用の合計に占める修繕費の割合
+    en: Repair expenses as a share of total expenses
+- name: interest_expense_ratio
+  title:
+    ja: 支払利息の割合
+    en: Share of interest payments
+  description:
+    ja: 費用の合計に占める支払利息の割合
+    en: Interest payments as a share of total expenses
+- name: outsourcing_expense_ratio
+  title:
+    ja: 委託費の割合
+    en: Share of outsourcing expenses
+  description:
+    ja: 費用の合計に占める委託費の割合
+    en: Outsourcing expenses as a share of total expenses
+- name: source_url
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: この行を取り出したファイルの URL
+    en: URL of the file this row was taken from

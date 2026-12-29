@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: local_government
+title:
+  ja: 自治体
+  en: Local government

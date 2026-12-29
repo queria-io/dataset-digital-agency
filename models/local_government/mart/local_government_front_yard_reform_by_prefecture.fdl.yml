@@ -1,0 +1,59 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: local_government.front_yard_reform_by_prefecture
+title:
+  ja: 自治体の窓口の改革の取組（都道府県別）
+  en: Reform of local government counters (by prefecture)
+description:
+  ja: |-
+    書かない窓口、オンライン申請、予約システムなど、住民の窓口を改革する取組を行う市区町村の数と割合です。1 行が 1 都道府県・1 項目です。
+
+    - 名前が「手続数」「率」で終わる項目の分子と分母は、市区町村の数ではなく手続や申請の件数です
+    - 公表されている最新の値だけを持ちます
+  en: |-
+    Number and share of municipalities with initiatives to reform counters for residents, such as counters without paper forms, online applications and reservation systems. One row is one prefecture and item.
+
+    - For items whose names end in 手続数 (number of procedures) or 率 (rate), numerators and denominators count procedures or applications, not municipalities
+    - Only the latest published values are held
+topics:
+  - 自治体DX
+  - 窓口
+  - 書かない窓口
+  - オンライン申請
+sources:
+  - front-yard-reform
+columns:
+  - name: prefecture
+    title:
+      ja: 都道府県
+      en: Prefecture
+    dimension: categorical
+  - name: item_name
+    title:
+      ja: 項目
+      en: Item name
+    dimension: categorical
+  - name: numerator
+    title:
+      ja: 分子
+      en: Numerator
+    description:
+      ja: 取組を行う市区町村、対応する手続、申請の件数
+      en: "Municipalities with the initiative, supported procedures, or applications"
+  - name: denominator
+    title:
+      ja: 分母
+      en: Denominator
+  - name: ratio
+    title:
+      ja: 割合
+      en: Share
+    description:
+      ja: 1 を 100% とする小数
+      en: "Decimal where 1 means 100%"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"
