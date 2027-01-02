@@ -37,8 +37,8 @@ columns:
       ja: 金融機関名
       en: Name
     description:
-      ja: 一覧の表記のまま。全角の英字を含む
-      en: "As written in the list, including full-width letters"
+      ja: 一覧の表記のまま。英字には全角と半角が混ざっている
+      en: "As written in the list, with a mix of full-width and half-width letters"
   - name: branch_name
     title:
       ja: 店舗名

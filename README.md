@@ -44,10 +44,10 @@ LIMIT 20
 ```
 
 ```sql
--- 名前の一部で金融機関コードを探す。一覧の英字は全角
+-- 名前の一部で金融機関コードを探す。一覧の英字には全角と半角がある
 SELECT financial_institution_code, name, branch_name, institution_type
 FROM digital_agency.public_money_accounts.financial_institutions
-WHERE name LIKE '%ＵＦＪ%'
+WHERE name LIKE '%ＵＦＪ%' OR name LIKE '%UFJ%'
 ORDER BY financial_institution_code
 ```
 

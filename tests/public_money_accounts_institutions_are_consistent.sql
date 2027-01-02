@@ -26,3 +26,19 @@ where changes.financial_institution_code is not null
             and listings.branch_name is not distinct from changes.branch_name
             and listings.listed_from = changes.updated_date
     )
+union all
+-- 更新前の名前は、更新の日に掲載が終わっている
+select 'previous name not in the listings', changes.previous_financial_institution_code, changes.previous_name, changes.previous_branch_name
+from {{ ref('public_money_accounts_financial_institution_changes') }} as changes
+where changes.previous_financial_institution_code is not null
+    and not exists (
+        from {{ ref('public_money_accounts_financial_institution_listings') }} as listings
+        where listings.financial_institution_code = changes.previous_financial_institution_code
+            and listings.name = changes.previous_name
+            and listings.branch_name is not distinct from changes.previous_branch_name
+            and listings.listed_until = changes.updated_date
+    )
+union all
+select 'code is not four digits', financial_institution_code, name, branch_name
+from {{ ref('public_money_accounts_financial_institution_listings') }}
+where not regexp_full_match(financial_institution_code, '\d{4}')
