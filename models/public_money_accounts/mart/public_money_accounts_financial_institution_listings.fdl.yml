@@ -1,0 +1,62 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: public_money_accounts.financial_institution_listings
+title:
+  ja: 公金受取口座を登録できる金融機関の掲載期間
+  en: Listing periods of the financial institutions for public money accounts
+description:
+  ja: |-
+    公金受取口座を登録できる金融機関の一覧に載っていた名前と、その期間です。1 行が 1 つの名前の 1 つの期間です。過去のある日に一覧にあった名前を調べるときに使います。
+
+    - 今の一覧と更新履歴から作っています。期間は一覧に載っていた期間で、金融機関が存在した期間ではありません
+    - listed_from が NULL の行は、更新履歴が始まる 2022 年 5 月 25 日より前から載っています
+  en: |-
+    Names that were on the list of financial institutions for public money accounts, and the periods they were listed. One row is one period of one name. Use it to find the names that were on the list on a past date.
+
+    - Built from the current list and its change history. A period is when the name was on the list, not when the institution existed
+    - Rows with a NULL listed_from were on the list before the change history starts on May 25, 2022
+topics:
+  - 金融機関コード
+  - 旧名称
+  - 公金受取口座
+sources:
+  - financial-institutions
+columns:
+  - name: financial_institution_code
+    title:
+      ja: 金融機関コード
+      en: Financial institution code
+    description:
+      ja: 4 桁。先頭の 0 を含む文字列
+      en: "Four digits, as text with leading zeros"
+  - name: name
+    title:
+      ja: 金融機関名
+      en: Name
+  - name: branch_name
+    title:
+      ja: 店舗名
+      en: Branch name
+    description:
+      ja: 登録できる店舗が限られるときの店舗
+      en: "Branch whose accounts are eligible when eligibility is limited by branch"
+  - name: listed_from
+    title:
+      ja: 載り始めた日
+      en: Listed from
+    description:
+      ja: この名前に更新された日。更新履歴より前から載っているときは NULL
+      en: "Date the list was updated to this name. NULL if listed before the change history"
+  - name: listed_until
+    title:
+      ja: 載らなくなった日
+      en: Listed until
+    description:
+      ja: 別の名前への更新か削除の日で、この日は期間に含まない。今も載っているときは NULL
+      en: "Date of the update that replaced or removed the name, not included in the period. NULL if still listed"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: 今も載っている行は一覧、載らなくなった行は更新履歴のファイルの URL
+      en: "URL of the list for names still listed, and of the change history for the others"

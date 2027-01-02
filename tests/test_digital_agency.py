@@ -44,6 +44,13 @@ def test_records_join_two_heading_rows():
     assert list(da.records(rows, da.Source("", "", header_rows=2))) == [{"年月": "2026-11-01", "病院_導入率": "0.5", "病院_導入施設数": "2"}]
 
 
+def test_records_find_and_fill_merged_headings():
+    rows = [["一覧", "", "", "", ""], ["更新日", "コード", "", "名前", ""], ["", "更新後", "更新前", "更新後", "更新前"], ["2026-12-01", "47", "-", "A銀行", "-"]]
+    assert list(da.records(rows, da.Source("", "", header="コード", header_rows=2, merged_header=True))) == [
+        {"更新日": "2026-12-01", "コード_更新後": "47", "コード_更新前": "-", "名前_更新後": "A銀行", "名前_更新前": "-"}
+    ]
+
+
 def test_grouped():
     rows = [{"時点": month, "値": value} for month, value in (("2026-11-01", "1"), ("2026-10-01", "2"), ("2026-11-01", "3"))]
     assert {unit: [row["値"] for row in group] for unit, group in da.grouped(rows, ("時点",)).items()} == {"2026-10-01": ["2"], "2026-11-01": ["1", "3"]}

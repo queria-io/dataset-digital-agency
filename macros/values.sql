@@ -37,3 +37,12 @@ cast(nullif(rtrim({{ column }}, '%'), '') as double) / 100
 {% macro without_dash(column) -%}
 case when trim({{ column }}) in ('', '-', '－', '―', 'ー', '×') then null else {{ column }} end
 {%- endmacro %}
+
+{# Excel が数値にした金融機関コードを 4 桁に戻す。4 桁を超える値と数字でない値はエラーにする #}
+{% macro financial_institution_code(column) -%}
+case
+    when {{ column }} is null then null
+    when regexp_full_match({{ column }}, '\d{1,4}') then lpad({{ column }}, 4, '0')
+    else error('金融機関コードではない値: ' || {{ column }})
+end
+{%- endmacro %}

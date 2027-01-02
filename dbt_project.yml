@@ -53,6 +53,11 @@ models:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
+    public_money_accounts:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
     local_finance:
       raw:
         +materialized: ephemeral

@@ -1,0 +1,77 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: public_money_accounts.financial_institutions
+title:
+  ja: 公金受取口座を登録できる金融機関
+  en: Financial institutions for public money accounts
+description:
+  ja: |-
+    公金受取口座として登録できる口座を扱う金融機関と、金融機関コードの一覧です。1 行が 1 つの金融機関です。店舗を限って登録できる漁協などは、1 行が 1 つの店舗です。
+
+    - 国内のすべての金融機関の一覧ではありません。支店コードと、店舗を限らない金融機関の支店は載っていません
+    - 同じ金融機関コードを複数の漁協が使っているので、コードだけでは 1 行に決まりません
+  en: |-
+    List of financial institutions whose accounts can be registered as public money accounts, with their financial institution codes. One row is one institution. For fishery cooperatives and others where only certain branches are eligible, one row is one branch.
+
+    - This is not a list of all financial institutions in Japan. Branch codes, and branches of institutions without a branch restriction, are not included
+    - Multiple fishery cooperatives share one code, so the code alone does not identify a row
+topics:
+  - 金融機関コード
+  - 銀行コード
+  - 銀行
+  - 信用金庫
+  - 信用組合
+  - 農業協同組合
+  - 公金受取口座
+sources:
+  - financial-institutions
+columns:
+  - name: financial_institution_code
+    title:
+      ja: 金融機関コード
+      en: Financial institution code
+    description:
+      ja: 4 桁。先頭の 0 を含む文字列
+      en: "Four digits, as text with leading zeros"
+  - name: name
+    title:
+      ja: 金融機関名
+      en: Name
+    description:
+      ja: 一覧の表記のまま。全角の英字を含む
+      en: "As written in the list, including full-width letters"
+  - name: branch_name
+    title:
+      ja: 店舗名
+      en: Branch name
+    description:
+      ja: 登録できる店舗が限られるときの店舗。限られないときは NULL
+      en: "Branch whose accounts are eligible when eligibility is limited by branch. NULL otherwise"
+  - name: institution_type
+    title:
+      ja: 業態
+      en: Institution type
+    description:
+      ja: 掲載ページの区分。労働金庫・商工組合中央金庫・農林中央金庫は「その他の金融機関」
+      en: "Category of the source page. Labour banks (労働金庫), Shoko Chukin Bank and Norinchukin Bank are in その他の金融機関 (others)"
+    dimension: categorical
+  - name: prefecture
+    title:
+      ja: 都道府県
+      en: Prefecture
+    description:
+      ja: 農業協同組合だけにある
+      en: "Given only for agricultural cooperatives"
+  - name: as_of
+    title:
+      ja: 一覧の更新日
+      en: Date the list was updated
+    description:
+      ja: 掲載元が全体の一覧を更新した日
+      en: "Date the source updated the full list"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"

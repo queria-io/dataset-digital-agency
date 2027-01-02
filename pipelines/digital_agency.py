@@ -18,7 +18,8 @@ import zipfile
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from functools import cache
-from itertools import batched, chain, groupby, islice
+from itertools import accumulate as accumulate_values
+from itertools import batched, chain, dropwhile, groupby, islice
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -44,8 +45,9 @@ class Source:
     page: str  # 掲載ページ（SITE からの相対パス）
     link: str  # ファイルの URL の末尾に当てはまる正規表現
     member: str = r".*\.xlsx"  # ZIP の中のファイル名に当てはまる正規表現
-    header: int = 0  # 見出しの行の番号
+    header: int | str = 0  # 見出しの行の番号。文字列なら、その見出しのある最初の行
     header_rows: int = 1  # 見出しの行の数。2 なら上下の見出しを「_」でつなぐ
+    merged_header: bool = False  # 上の見出しが右の列まで結合されている
     sheet: int = 0  # シートの番号
     transposed: bool = False  # 団体が横に並ぶ表。団体と項目の組ごとに 1 行にする
     unit: tuple[str, ...] = ("年月",)  # ACCUMULATED で行を入れ替える単位の列
@@ -59,6 +61,7 @@ FAMILY, FAMILY_FILE = "govdashboard/municipal-child-family-support", r"municipal
 REGULATIONS, REGULATIONS_FILE = "govdashboard/administrative_research", r"administrative-research-committee_02\.xlsx"
 MY_NUMBER = "govdashboard/mynumber_card_penetration_usage"
 GBIZ_ID, GBIZ_ID_FILE = "govdashboard/gbiz-id", r"gbiz-id\.zip"
+ACCOUNTS = "/policies/account_registration/list-registerable-account"
 
 SOURCES = {
     "water_supply_indicators": Source("govdashboard/watersupply", r"watersupply_table_01\.zip"),
@@ -92,6 +95,17 @@ SOURCES = {
     "child_abuse_consultations": Source(FAMILY, FAMILY_FILE, r"虐待相談対応件数\.xlsx"),
     "analog_regulations": Source(REGULATIONS, REGULATIONS_FILE, header=1),
     "recording_media_regulations": Source(REGULATIONS, REGULATIONS_FILE, header=1, header_rows=2, sheet=2),
+    # 公金受取口座を登録できる金融機関。業態と都道府県は業態別のファイルだけにある
+    "financial_institutions": Source(ACCOUNTS, r"account_registration_finance_01\.xlsx", header="金融機関コード"),
+    "financial_institution_changes": Source(
+        ACCOUNTS, r"account_registration_finance_outline_02\.xlsx", header="金融機関コード", header_rows=2, merged_header=True
+    ),
+    "financial_institutions_bank": Source(f"{ACCOUNTS}/bank", r"account_registration_bank_01\.xlsx", header="金融機関コード"),
+    "financial_institutions_shinkin": Source(f"{ACCOUNTS}/shinkin", r"account_registration_shinkin_01\.xlsx", header="金融機関コード"),
+    "financial_institutions_shinkumi": Source(f"{ACCOUNTS}/shinkumi", r"account_registration_shinkumi_01\.xlsx", header="金融機関コード"),
+    "financial_institutions_ja": Source(f"{ACCOUNTS}/ja", r"account_registration_ja_01\.xlsx", header="金融機関コード"),
+    "financial_institutions_jf": Source(f"{ACCOUNTS}/jf", r"account_registration_jf_01\.xlsx", header="金融機関コード"),
+    "financial_institutions_others": Source(f"{ACCOUNTS}/others", r"account_registration_other_01r?\.xlsx", header="金融機関コード"),
     "my_number_annual": Source(MY_NUMBER, r"usage_table_annual\.xlsx"),
     "my_number_services": Source(MY_NUMBER, r"usage_table_local_government\.xlsx"),
 }
@@ -171,6 +185,11 @@ def headings(rows: list[Row]) -> Row:
     return ["_".join(re.sub(r"\s", "", cell) for cell in cells if cell) for cells in zip(*rows, strict=True)]
 
 
+def filled(row: Row) -> Row:
+    """結合されたセルの値を、空になっている右の列に写す。"""
+    return list(accumulate_values(row, lambda left, cell: cell or left))
+
+
 def transposed(rows: Iterable[Row]) -> Iterator[dict[str, str]]:
     """「区分・項目・団体ごとの値…」の行を、団体と項目の組ごとの行にする。同じ名前の団体があるので、並び順も残す。"""
     (_, _, *names), *body = rows
@@ -183,8 +202,12 @@ def records(rows: Iterable[Row], source: Source) -> Iterator[dict[str, str]]:
     if source.transposed:
         yield from transposed(rows)
         return
-    body = islice(rows, source.header, None)
-    names = headings(list(islice(body, source.header_rows)))
+    if isinstance(source.header, str):
+        body = dropwhile(lambda row: source.header not in row, rows)
+    else:
+        body = islice(rows, source.header, None)
+    top, *below = islice(body, source.header_rows)
+    names = headings([filled(top) if source.merged_header else top, *below])
     if len(set(filter(None, names))) != len([*filter(None, names)]):
         raise ValueError(f"見出しに同じ名前の列がある: {names}")
     yield from ({name: cell for name, cell in zip(names, row, strict=True) if name} for row in body if any(row))
