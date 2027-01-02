@@ -27,6 +27,8 @@
 | `child_welfare.family_support_indicators_by_prefecture_annual`<br>`child_welfare.child_consultations_by_prefecture_annual`<br>`child_welfare.child_abuse_consultations_by_prefecture_annual` | 市区町村のこども家庭相談の体制と、相談の件数 |
 | `digital_identity.my_number_card_indicators_monthly`<br>`digital_identity.my_number_card_indicators_annual`<br>`digital_identity.my_number_card_local_services_annual` | マイナンバーカードの保有枚数と利用 |
 | `digital_identity.public_money_accounts_monthly`<br>`digital_identity.gbiz_ids_monthly` | 公金受取口座の登録と、GビズID の利用 |
+| `public_money_accounts.financial_institutions` | 公金受取口座を登録できる金融機関と、4 桁の金融機関コード |
+| `public_money_accounts.financial_institution_changes`<br>`public_money_accounts.financial_institution_listings` | 一覧への追加・名称変更・削除の履歴（2022 年 5 月から）と、名前ごとの掲載期間 |
 | `analog_regulations.provisions`<br>`analog_regulations.recording_media_provisions` | 目視や書面の掲示、記録媒体での提出を求める法令の条項と見直しの状況 |
 | `local_finance.comments_by_city_annual`<br>`local_finance.comments_by_prefecture_annual` | 自治体が財政指標の増減の理由を書いた文 |
 | `white_papers.documents`<br>`white_papers.pages` | 重点計画と活動報告の PDF（2021 年から）と、ページごとの文字起こし |
@@ -41,6 +43,25 @@ ORDER BY cost_recovery_ratio
 LIMIT 20
 ```
 
+```sql
+-- 名前の一部で金融機関コードを探す。一覧の英字には全角と半角がある
+SELECT financial_institution_code, name, branch_name, institution_type
+FROM digital_agency.public_money_accounts.financial_institutions
+WHERE name LIKE '%ＵＦＪ%' OR name LIKE '%UFJ%'
+ORDER BY financial_institution_code
+```
+
+```sql
+-- 2024 年 1 月 1 日の一覧で、コード 0117 に載っていた名前
+SELECT name, branch_name, listed_from, listed_until
+FROM digital_agency.public_money_accounts.financial_institution_listings
+WHERE financial_institution_code = '0117'
+  AND (listed_from IS NULL OR listed_from <= DATE '2024-01-01')
+  AND (listed_until IS NULL OR listed_until > DATE '2024-01-01')
+```
+
+- 金融機関の一覧は、公金受取口座を登録できる金融機関に限られます。支店コードとカナはありません。漁協などは 1 つのコードを複数の組合が使うので、名前と店舗名も合わせて見てください
+- 金融機関の更新履歴と掲載期間の日付は、一覧が更新された日です。合併や名称変更の日ではありません
 - 水道の `local_government_code` は、企業団では一部事務組合のコードです。市区町村の表とは結合できません
 - 水道の割合の列は 1 を 100% とする小数です
 - 月次の表と財政の分析コメントは、配布元のファイルに載らなくなった分の行も残します

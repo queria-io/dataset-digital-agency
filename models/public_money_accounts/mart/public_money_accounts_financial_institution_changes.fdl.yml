@@ -1,0 +1,88 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: public_money_accounts.financial_institution_changes
+title:
+  ja: 公金受取口座を登録できる金融機関の更新履歴
+  en: Changes to the financial institutions for public money accounts
+description:
+  ja: |-
+    公金受取口座を登録できる金融機関の一覧に加わった、名前が変わった、削除された金融機関です。1 行が 1 件の更新で、2022 年 5 月からあります。
+
+    - 日付は一覧を更新した日です。合併や名称変更の効力が生じた日ではありません
+    - 削除の理由と承継先は書かれていません。同じ日の名称変更等と並べて読み、各金融機関の発表で確かめてください
+  en: |-
+    Financial institutions that were added to, renamed in or removed from the list of financial institutions for public money accounts. One row is one update, from May 2022.
+
+    - Dates are when the list was updated, not when a merger or renaming took effect
+    - The source gives no reason or successor for removals. Read them with the renamings of the same date and confirm with each institution's announcement
+topics:
+  - 金融機関コード
+  - 合併
+  - 名称変更
+  - 公金受取口座
+sources:
+  - financial-institutions
+columns:
+  - name: updated_date
+    title:
+      ja: 更新日
+      en: Date of the update
+    description:
+      ja: 一覧を更新した日
+      en: "Date the list was updated"
+  - name: change_type
+    title:
+      ja: 更新内容
+      en: Type of change
+    description:
+      ja: 追加、名称変更等、削除
+      en: "追加 (added), 名称変更等 (renamed or similar) or 削除 (removed)"
+    dimension: categorical
+  - name: financial_institution_code
+    title:
+      ja: 更新後の金融機関コード
+      en: Financial institution code after the change
+    description:
+      ja: 削除では NULL
+      en: "NULL for removals"
+  - name: name
+    title:
+      ja: 更新後の金融機関名
+      en: Name after the change
+    description:
+      ja: 削除では NULL
+      en: "NULL for removals"
+  - name: branch_name
+    title:
+      ja: 更新後の店舗名
+      en: Branch name after the change
+    description:
+      ja: 店舗の書かれていない更新では NULL
+      en: "NULL if no branch is written"
+  - name: previous_financial_institution_code
+    title:
+      ja: 更新前の金融機関コード
+      en: Financial institution code before the change
+    description:
+      ja: 追加では NULL
+      en: "NULL for additions"
+  - name: previous_name
+    title:
+      ja: 更新前の金融機関名
+      en: Name before the change
+    description:
+      ja: 追加では NULL
+      en: "NULL for additions"
+  - name: previous_branch_name
+    title:
+      ja: 更新前の店舗名
+      en: Branch name before the change
+    description:
+      ja: 店舗の書かれていない更新では NULL
+      en: "NULL if no branch is written"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出したファイルの URL
+      en: "URL of the file this row was taken from"
